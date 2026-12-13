@@ -33,7 +33,7 @@ Here's the start of a page from the example wiki,
 ```markdown
 # Place an order `place-order`
 
-*Last updated at commit `3f9c2d1` (2026-12-10).*
+*Content last changed at commit `3f9c2d1` (committed 2026-12-10). Checked against the commit on the [home page](../../README.md).*
 
 Tiffin lets office staff order lunch from today's canteen menu and choose a
 15-minute pickup slot, such as 12:30–12:45. When someone places an order,

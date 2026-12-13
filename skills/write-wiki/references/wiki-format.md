@@ -42,6 +42,10 @@ Template: `templates/home.md`. In this order:
 
 1. Title: `<Product name> wiki`.
 2. The version stamp block (see Version stamps).
+   If the survey found that the product **doesn't build or a main feature is
+   broken** at this commit, add a short `> [!WARNING]` right after the stamp
+   saying so in plain words, with links to the pages that explain it. A
+   newcomer must not have to dig to learn whether the product works.
 3. A 2–4 sentence product summary: what it is, who uses it, the main value.
 4. "How to read this wiki", kept as in the template.
 5. The feature map: areas as H3, each feature as one line saying what
@@ -63,7 +67,7 @@ service pages.
 Template: `templates/feature.md`. Sections in this order; omit a section that
 doesn't apply rather than leaving it empty:
 
-1. Title with the feature ID, then the "Last updated" line.
+1. Title with the feature ID, then the stamp line (see Version stamps).
 2. **Brief** (no heading): 2–4 sentences. What it lets which users do, and the
    most important limit.
 3. **User journey**: numbered steps in plain words; a flowchart if it branches.
@@ -85,7 +89,9 @@ doesn't apply rather than leaving it empty:
    app and service both matter), then class or file names, each with one
    sentence on its role.
 10. **Sources**: code paths and docs used.
-11. **Open questions and contradictions**.
+11. **Open questions and contradictions**: product questions first (what
+    the product should do, who decides, risks to users), then a short
+    "For developers" list for code-level issues (stale imports, unused code).
 12. **Team notes** (only if people added one).
 
 A feature spanning several services links to every service page involved, and
@@ -154,8 +160,15 @@ assistant, at an exact section.
 - The home page shows it in the stamp block, with the short SHA (7
   characters), and the `git rev-list --count <short sha>..HEAD` hint, because
   a static page can't compute how far behind it is.
-- Each feature and service page has a "Last updated at commit" line showing
-  the commit at which that page was last written or changed.
+- Each feature and service page has a stamp line: "*Content last changed at
+  commit `abc1234` (committed 2026-04-01). Checked against the commit on the
+  home page.*" It shows the commit at which that page's content last changed,
+  and the date is **that commit's date**. An update that finds nothing to
+  change on a page leaves its stamp alone; the home page stamp says which
+  commit the whole wiki was checked against. The wording matters: readers
+  seeing an older commit on a page must not think the page is out of date.
+- Changelog headings use the date of the commit the run described, not the
+  day the run happened, so dates agree across the wiki.
 - The wiki describes the **committed** state at that commit. Uncommitted
   changes are never documented.
 

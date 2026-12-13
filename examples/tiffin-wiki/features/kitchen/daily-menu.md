@@ -1,6 +1,6 @@
 # Publish the daily menu `daily-menu`
 
-*Last updated at commit `3f9c2d1` (2026-12-10).*
+*Content last changed at commit `3f9c2d1` (committed 2026-12-10). Checked against the commit on the [home page](../../README.md).*
 
 Each canteen's kitchen decides what Tiffin offers each day. The head chef
 plans the week's menus in the kitchen's web dashboard, and every weekday at

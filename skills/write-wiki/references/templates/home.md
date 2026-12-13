@@ -2,7 +2,14 @@
 
 > **Describes commit `<short sha>` (<YYYY-MM-DD>).** To see how far behind
 > the code this wiki is, run `git rev-list --count <short sha>..HEAD` in the
-> repository. `0` means it is up to date.
+> repository. `0` means it is up to date. Pages show the commit at which
+> their content last changed, which may be older.
+
+<!-- optional: only if the product doesn't build or a main feature is broken
+     at this commit -->
+> [!WARNING]
+> <In plain words: what doesn't work at this commit, with links to the pages
+> that explain it.>
 
 <2–4 sentences: what the product is, who uses it, and the main value it gives
 them. A product manager who reads only this paragraph should be able to
@@ -17,8 +24,9 @@ describe the product to someone else.>
   confirms. If you know it's right, delete the tag; the next update will
   keep your confirmation.
 - **Every section has an ID**, shown as a small code label after its heading, such as
-  `checkout.saved-cards`. IDs never change. Use one to point a teammate or
-  an AI assistant at an exact section, e.g. *"elaborate `checkout.saved-cards`"*.
+  `<a real section ID from this wiki>`. IDs never change. Use one to point a
+  teammate or an AI assistant at an exact section, e.g.
+  *"elaborate `<the same ID>`"*.
 - **Team notes** sections are written by people and never overwritten.
 
 ## Features

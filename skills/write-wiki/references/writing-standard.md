@@ -14,7 +14,11 @@ only makes sense to someone who has read the code, it's the wrong sentence.
    after.
 3. **Business language in the body.** Talk about shoppers, orders, menus and
    refunds, not controllers, repositories and DTOs. Technical names belong in
-   "Where it lives", "Sources" and diagrams.
+   "Where it lives", "Sources" and diagrams. The same goes for endpoints,
+   HTTP status codes, file names, ports, build flags and tooling: put them in
+   "Where it lives", "Sources" or the "For developers" list, not in briefs,
+   journeys or rules. Platform and build features still get a plain-language
+   brief and journey ("the Linux app ships as a single file you can run").
 4. **Explain every term** the first time it appears, in plain words, or link
    it to the glossary. Spell out acronyms on first use.
 5. **Concrete beats abstract.** Use real screen labels and example values:
@@ -26,8 +30,10 @@ only makes sense to someone who has read the code, it's the wrong sentence.
 7. **Say why, with its source.** A rule without its reason gets broken. Cite
    the doc that gives the reason; if no doc does, tag your reading
    `*(unconfirmed)*`.
-8. **Never upgrade a guess into a fact.** What the code shows is fact. Why the
-   business wants it is a guess unless a doc says so.
+8. **Never overstate, and never upgrade a guess into a fact.** "Fully
+   offline" is wrong if one platform needs the internet; say "offline,
+   except …". What the code shows is fact. Why the business wants it is a
+   guess unless a doc says so.
 9. **Close the obvious next question.** After a rule, ask what a reader would
    ask next ("what if the kitchen never confirms?") and answer it in a
    sentence.

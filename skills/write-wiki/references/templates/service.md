@@ -1,6 +1,6 @@
 # <Service name> `svc.<service>`
 
-*Last updated at commit `<short sha>` (<YYYY-MM-DD>).*
+*Content last changed at commit `<short sha>` (committed <YYYY-MM-DD>). Checked against the commit on the [home page](<relative link to README.md>).*
 
 <2–4 sentences: what this service is responsible for in business terms, who
 or what depends on it, and its most important limit.>

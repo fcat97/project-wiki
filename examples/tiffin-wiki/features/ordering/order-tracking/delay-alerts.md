@@ -1,6 +1,6 @@
 # Delay alerts `order-tracking.delay-alerts`
 
-*Last updated at commit `3f9c2d1` (2026-12-10).*
+*Content last changed at commit `3f9c2d1` (committed 2026-12-10). Checked against the commit on the [home page](../../../README.md).*
 
 Part of [Track an order](../order-tracking.md). Tiffin warns staff before
 their lunch is late, rather than letting them walk to the canteen and wait.

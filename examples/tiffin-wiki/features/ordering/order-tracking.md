@@ -1,6 +1,6 @@
 # Track an order `order-tracking`
 
-*Last updated at commit `3f9c2d1` (2026-12-10).*
+*Content last changed at commit `3f9c2d1` (committed 2026-12-10). Checked against the commit on the [home page](../../README.md).*
 
 Tiffin shows staff where their lunch is, from *Order placed* to *Ready to
 collect*, so they leave their desk only when it's ready. The status changes

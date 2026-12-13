@@ -1,6 +1,6 @@
 # Kitchen service `svc.kitchen`
 
-*Last updated at commit `3f9c2d1` (2026-12-10).*
+*Content last changed at commit `3f9c2d1` (committed 2026-12-10). Checked against the commit on the [home page](../README.md).*
 
 The kitchen service is the part of Tiffin that canteen kitchens work with. It
 holds the menus chefs plan, publishes each day's menu, and keeps the

@@ -2,7 +2,8 @@
 
 > **Describes commit `3f9c2d1` (2026-12-10).** To see how far behind
 > the code this wiki is, run `git rev-list --count 3f9c2d1..HEAD` in the
-> repository. `0` means it is up to date.
+> repository. `0` means it is up to date. Pages show the commit at which
+> their content last changed, which may be older.
 
 *This is a fictional example of a wiki written by the write-wiki skill.
 Tiffin and its code don't exist.*

@@ -103,7 +103,9 @@ and offer to bump only the stamps to `HEAD`.
    the home map and from related links on other pages.
 5. Update the home page maps if features or services were added or removed.
 6. Set `source.commit` and `source.date` in `wiki.yaml` to `HEAD`. Update the
-   "Last updated" line on every page you touched, and the home page stamp.
+   stamp line on every page whose content you changed (commit and that
+   commit's date), and the home page stamp. Leave untouched pages' stamps
+   alone.
 7. Add a `CHANGELOG.md` entry in product terms (New / Changed / Removed /
    Expanded), never a file list. A rename-only change doesn't need a
    changelog line.

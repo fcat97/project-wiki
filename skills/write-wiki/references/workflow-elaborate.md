@@ -70,7 +70,7 @@ Show the full new text (and the summary that replaces it, if split), plus the
    sections; if split, add `moved_to: <new page>` to the section and
    `page: <new page>` to each section on the new page. Don't change
    `source.commit`.
-3. Update the page's "Last updated" line to the commit in `wiki.yaml`.
+3. Update the page's stamp line to the commit in `wiki.yaml` and its date.
 4. Add a changelog entry: "**Expanded:** [<section>](<link>): <what detail
    was added>".
 

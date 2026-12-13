@@ -1,6 +1,6 @@
 # <Feature name> `<feature>`
 
-*Last updated at commit `<short sha>` (<YYYY-MM-DD>).*
+*Content last changed at commit `<short sha>` (committed <YYYY-MM-DD>). Checked against the commit on the [home page](<relative link to README.md>).*
 
 <!-- Brief: no heading of its own on purpose; it sits right under the title so
      a reader who stops here still knows the answer. The feature ID on the

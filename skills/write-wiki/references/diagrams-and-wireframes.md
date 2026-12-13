@@ -16,9 +16,10 @@ in Obsidian without plugins.
     placed → preparing → ready → collected).
 - Keep each diagram under about 15 nodes. If it's bigger, split it by
   sub-feature rather than cramming it.
-- Label nodes and arrows in business words ("Kitchen confirms"), with
-  technical names only where a developer needs them (participant names in
-  sequence diagrams may be service or component names).
+- Label nodes and arrows in business words ("Kitchen confirms", "Start
+  indexing"), not endpoints or status codes (`POST /api/index/start`, `409`).
+  Participant names in sequence diagrams may be service or component names.
+  Describe failures by meaning ("Already indexing") rather than code.
 - Put a one-sentence takeaway right under each diagram, saying what the
   reader should notice.
 - Avoid characters that break Mermaid in labels: wrap labels containing
