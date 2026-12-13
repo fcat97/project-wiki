@@ -15,6 +15,11 @@ Follow these steps in order.
 3. Run `git status --porcelain`. If there are uncommitted changes, warn the
    user that the wiki will describe the last commit only, not their
    uncommitted work. Continue if they're happy with that.
+   **Read the committed version only.** For every path `git status
+   --porcelain` lists, read `git show HEAD:<path>` instead of the file on
+   disk, and ignore untracked paths (`??`) entirely. Give the same
+   instruction to every subagent. If that is impractical (many changed
+   files), ask the user to commit or stash first.
 4. Run `git symbolic-ref -q HEAD`. If it fails (detached HEAD), mention which
    commit the wiki will describe. This is not an error.
 5. Note the full `HEAD` SHA and its date (`git show -s --format=%cs HEAD`).
@@ -71,9 +76,12 @@ feature (batch features expected to be under ~20 lines in threes). Give each
 one: the approved outline (so links and IDs are consistent), its feature's
 outline entry and proposed ID, the code paths it covers, the commit SHA,
 the paths of the templates, `wiki-format.md`, `writing-standard.md` and
-`diagrams-and-wireframes.md`, and the instruction to return the page text,
-any wireframe SVGs, the section list for `wiki.yaml`, glossary terms, and
-any contradictions or unconfirmed statements. Without subagents, write the
+`diagrams-and-wireframes.md`, and the committed-version rule from step 1.
+Each subagent **writes its own page and wireframe SVGs into the wiki folder**
+and returns only: its section list for `wiki.yaml` (IDs and headings),
+glossary terms, contradictions, unconfirmed statements, and anything it
+couldn't document. Don't have page text or SVGs sent back to you; on a
+large project that fills your context. Without subagents, write the
 features one at a time, finishing each page before starting the next.
 
 **Wait for every subagent to finish** and collect its result before moving
@@ -101,7 +109,9 @@ that no longer exist to `retired_ids`. Everything else is regenerated.
 
 ## Self-check
 
-Before reporting, check every page:
+Before reporting, check every page. On a large wiki, check by searching
+(for example, list every heading line with `grep` and compare it with
+`wiki.yaml`) rather than reading every page in full:
 
 - [ ] Brief, journey and sources present; the brief names the product.
 - [ ] Frontend features have screens with wireframes and "Opens from";
@@ -109,8 +119,11 @@ Before reporting, check every page:
 - [ ] Every H1–H3 on feature and service pages ends with its ID; IDs are
       unique and match `wiki.yaml` exactly.
 - [ ] Code appears only where extremely needed: each block ≤ ~5 lines with a
-      reason sentence. No secrets anywhere (search the wiki for `key`,
-      `token`, `secret`, `password` and look at each hit).
+      reason sentence. No secrets anywhere: search the wiki for `key`,
+      `token`, `secret`, `password`, `BEGIN`, `PRIVATE`, `://` followed by
+      `user:pass@`, and value shapes such as `sk-`, `ghp_`, `AKIA`, `xox`, and
+      look at each hit. Wireframes use invented example data, never real
+      records from fixtures or seed files.
 - [ ] Every inferred intent is tagged `*(unconfirmed)*`; every doc claim is
       cited; contradictions are listed.
 - [ ] Mermaid blocks are valid by inspection (types, quoting, no bare `end`).

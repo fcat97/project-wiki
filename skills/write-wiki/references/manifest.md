@@ -43,9 +43,11 @@ Get the commit with `git rev-parse HEAD` and its date with
 - Two features may share a path (a shared module); a change there marks both.
 - Don't list tests, build files, lock files or generated code unless they are
   the only place a behaviour is defined.
-- **After a rename or move** (`git diff -M` reports `R<score> old new`),
-  replace the old path with the new one in every entry that covered it. A
-  rename alone is not a content change, and never a deleted feature.
+- **After a rename or move** (`git diff -M` reports `R<score> old new`), follow
+  the rename rules in the update workflow: rewrite a glob's prefix when a
+  whole folder moved, add the new path when a file left its glob, and never
+  replace a glob with a single file. A rename alone is not a content change,
+  and never a deleted feature.
 - Services list their whole folder; features inside a service list narrower
   paths.
 

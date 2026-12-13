@@ -80,6 +80,8 @@ Show the full new text (and the summary that replaces it, if split), plus the
 - [ ] The original ID is still on the page; child IDs are new, unique and in
       `wiki.yaml`.
 - [ ] Code policy held: no new code beyond an extremely needed excerpt.
+- [ ] No secrets: run the build workflow's secret search on the changed
+      page(s).
 - [ ] Links and images resolve; Mermaid is valid by inspection.
 
 ## Report

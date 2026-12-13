@@ -137,6 +137,9 @@ assistant, at an exact section.
   its subsections are `<feature>.<sub-slug>.<suffix>`.
 - **Standard suffixes on service pages:** `.responsibility`, `.features`,
   `.calls`, `.called-by`, `.dependencies`, `.where`.
+- **Team notes:** the "Team notes" heading gets `<page id>.team-notes` like
+  any section (an update adds it if a person left it off). Headings people
+  write *inside* Team notes get no IDs and are not listed in `wiki.yaml`.
 - **Where it shows:** as inline code at the very end of the heading line:
   ``## User journey `checkout.journey` ``. The page title carries the
   feature or service ID, and addresses the title and brief together.
@@ -152,7 +155,8 @@ assistant, at an exact section.
   appears on a page.
 
 **Checklist**
-- Every H1–H3 on feature and service pages ends with its ID in backticks.
+- Every H1–H3 on feature and service pages ends with its ID in backticks,
+  except headings inside Team notes.
 - No ID appears twice in the wiki, except that a split-out page's title repeats
   the ID of the heading it was moved from; none reuses a retired ID.
 - `wiki.yaml` matches the pages exactly.
@@ -162,8 +166,11 @@ assistant, at an exact section.
 - `wiki.yaml` records the full SHA of the commit the wiki describes, and that
   commit's date.
 - The home page shows it in the stamp block, with the short SHA (7
-  characters), and the `git rev-list --count <short sha>..HEAD` hint, because
-  a static page can't compute how far behind it is.
+  characters), and the hint
+  `git rev-list --count <short sha>..HEAD -- . ':(exclude)<wiki folder>'`, because
+  a static page can't compute how far behind it is. The wiki folder is
+  excluded because the commit that saves the wiki always comes after the
+  commit it describes; without the exclusion the count is never 0.
 - Each feature and service page has a stamp line: "*Content last changed at
   commit `abc1234` (committed 2026-04-01). Checked against the commit on the
   home page.*" It shows the commit at which that page's content last changed,
@@ -238,10 +245,12 @@ writing documentation tend to paste code; don't.
 
 A feature page may end with `## Team notes `<feature>.team-notes``. People
 write it. Never edit, move, reword or delete it, in any workflow, including a
-rebuild (carry it over unchanged).
+rebuild (carry it over unchanged). The only change allowed is adding the
+section's ID to its heading line if a person left it off.
 
 **Checklist**
-- Team notes are byte-for-byte unchanged after every run.
+- Team notes are byte-for-byte unchanged after every run, apart from the ID
+  on their heading line.
 
 ## Changelog
 

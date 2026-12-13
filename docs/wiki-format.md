@@ -13,7 +13,7 @@ the wiki describes, and lists every feature grouped by area. Multi-service
 projects also get a map of how the services talk to each other.
 
 To see how far behind the code the wiki is, run the command shown in the
-home page's stamp, `git rev-list --count <commit>..HEAD`. `0` means it's
+home page's stamp (it counts commits since, ignoring the wiki's own). `0` means it's
 up to date; otherwise, ask the assistant to **update the wiki**.
 
 ## Feature pages
@@ -79,7 +79,12 @@ refuses to run on uncommitted wiki changes so it can tell your edits apart
 from its own.
 
 - **Team notes**: a `## Team notes` section at the end of a page is yours. The
-  skill never touches it.
+  skill never touches it, except to add the section's ID to its heading
+  (e.g. ``## Team notes `place-order.team-notes` ``). Headings you add inside
+  it don't need IDs.
+- **Commit the skill's output before you edit it.** Updates find your edits
+  by comparing against the commit where the skill last wrote the wiki;
+  edits folded into that same commit look like the skill's own text.
 - **Other edits** are kept as long as the code behind that section doesn't
   change. If it does change, the code wins: the section is rewritten to match,
   and the update report quotes your old text so you can carry anything over.

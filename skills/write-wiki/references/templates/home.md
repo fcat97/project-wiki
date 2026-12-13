@@ -1,8 +1,8 @@
 # <Product name> wiki
 
-> **Describes commit `<short sha>` (<YYYY-MM-DD>).** To see how far behind
-> the code this wiki is, run `git rev-list --count <short sha>..HEAD` in the
-> repository. `0` means it is up to date. Pages show the commit at which
+> **Describes commit `<short sha>` (<YYYY-MM-DD>).** To see how many code commits
+> have landed since, run `git rev-list --count <short sha>..HEAD -- . ':(exclude)<wiki folder>'`
+> in the repository. `0` means the wiki is up to date. Pages show the commit at which
 > their content last changed, which may be older.
 
 <!-- optional: only if the product doesn't build or a main feature is broken
