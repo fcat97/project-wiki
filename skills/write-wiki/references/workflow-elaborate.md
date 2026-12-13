@@ -35,7 +35,9 @@ update workflow.
 ## 3. Write the deeper version
 
 Re-read the feature's code and sources and write a deeper version of **that
-one section only**. Add what a newcomer would want next:
+one section only**. If the section was already elaborated and moved to its own
+page (`moved_to` in `wiki.yaml`), deepen that page; if there's genuinely
+nothing more the code and docs can say, tell the user instead of padding. Add what a newcomer would want next:
 
 - more journey steps and real screen labels;
 - edge cases and rules, as question-shaped subsections;
@@ -65,7 +67,8 @@ Show the full new text (and the summary that replaces it, if split), plus the
 
 1. Write the section (and new page, if split).
 2. In `wiki.yaml`: set `elaborated: true` on the section; add any child
-   sections; add `page:` for sections on a split-out page. Don't change
+   sections; if split, add `moved_to: <new page>` to the section and
+   `page: <new page>` to each section on the new page. Don't change
    `source.commit`.
 3. Update the page's "Last updated" line to the commit in `wiki.yaml`.
 4. Add a changelog entry: "**Expanded:** [<section>](<link>): <what detail

@@ -1,0 +1,104 @@
+# The wiki's feature map. Written and read by the write-wiki skill; safe for
+# people to read.
+format: 1
+source:
+  commit: 3f9c2d17b8e4a6051c2e9f7d0a8b6c4e2f1d3a5b
+  date: 2026-12-10
+wiki_dir: docs/wiki
+doc_sources:
+  - README.md
+  - docs/prd-ordering.md
+  - docs/prd-tracking.md
+features:
+  - id: place-order
+    title: Place an order
+    area: Ordering
+    page: features/ordering/place-order.md
+    code:
+      - "app/src/main/java/com/tiffin/ordering/**"
+      - "services/order/src/main/kotlin/ordering/**"
+      - "services/kitchen/src/main/kotlin/queue/**"
+    services: [svc.order, svc.kitchen]
+    sections:
+      - {id: place-order.journey, heading: "User journey"}
+      - {id: place-order.screens, heading: "Screens"}
+      - {id: place-order.screens.menu, heading: "Menu"}
+      - {id: place-order.flow, heading: "How a request flows"}
+      - {id: place-order.saved-favourites, heading: "Saved favourites"}
+      - {id: place-order.rules, heading: "Rules and edge cases"}
+      - {id: place-order.rules.slot-capacity, heading: "How many orders can one slot take?"}
+      - {id: place-order.rules.cancellation, heading: "Can someone cancel?"}
+      - {id: place-order.related, heading: "Related"}
+      - {id: place-order.where, heading: "Where it lives"}
+      - {id: place-order.sources, heading: "Sources"}
+      - {id: place-order.open-questions, heading: "Open questions and contradictions"}
+      - {id: place-order.team-notes, heading: "Team notes"}
+  - id: order-tracking
+    title: Track an order
+    area: Ordering
+    page: features/ordering/order-tracking.md
+    code:
+      - "app/src/main/java/com/tiffin/tracking/**"
+      - "app/src/main/AndroidManifest.xml"
+      - "services/order/src/main/kotlin/tracking/**"
+      - "services/kitchen/src/main/kotlin/queue/DelayEstimator.kt"
+    services: [svc.order, svc.kitchen]
+    sections:
+      - {id: order-tracking.journey, heading: "User journey"}
+      - {id: order-tracking.screens, heading: "Screens"}
+      - {id: order-tracking.screens.order-status, heading: "Order status"}
+      - {id: order-tracking.flow, heading: "How a request flows"}
+      - {id: order-tracking.delay-alerts, heading: "Delay alerts", elaborated: true, moved_to: features/ordering/order-tracking/delay-alerts.md}
+      - {id: order-tracking.delay-alerts.journey, heading: "User journey", page: features/ordering/order-tracking/delay-alerts.md}
+      - {id: order-tracking.delay-alerts.estimate, heading: "How the estimate is worked out", page: features/ordering/order-tracking/delay-alerts.md}
+      - {id: order-tracking.delay-alerts.rules, heading: "Rules and edge cases", page: features/ordering/order-tracking/delay-alerts.md}
+      - {id: order-tracking.delay-alerts.rules.limit, heading: "Why at most two alerts?", page: features/ordering/order-tracking/delay-alerts.md}
+      - {id: order-tracking.delay-alerts.rules.catch-up, heading: "What if the kitchen catches up?", page: features/ordering/order-tracking/delay-alerts.md}
+      - {id: order-tracking.delay-alerts.sources, heading: "Sources", page: features/ordering/order-tracking/delay-alerts.md}
+      - {id: order-tracking.related, heading: "Related"}
+      - {id: order-tracking.where, heading: "Where it lives"}
+      - {id: order-tracking.sources, heading: "Sources"}
+  - id: daily-menu
+    title: Publish the daily menu
+    area: Kitchen
+    page: features/kitchen/daily-menu.md
+    code:
+      - "services/kitchen/src/main/kotlin/menu/**"
+      - "services/kitchen/src/main/resources/schedule.conf"
+    services: [svc.kitchen, svc.order]
+    sections:
+      - {id: daily-menu.journey, heading: "User journey"}
+      - {id: daily-menu.flow, heading: "How a request flows"}
+      - {id: daily-menu.rules, heading: "Rules and edge cases"}
+      - {id: daily-menu.rules.changes, heading: "Can the chef change the menu after it's published?"}
+      - {id: daily-menu.rules.holidays, heading: "What about bank holidays?"}
+      - {id: daily-menu.related, heading: "Related"}
+      - {id: daily-menu.where, heading: "Where it lives"}
+      - {id: daily-menu.sources, heading: "Sources"}
+services:
+  - id: svc.order
+    title: Order service
+    page: services/order.md
+    code:
+      - "services/order/**"
+    sections:
+      - {id: svc.order.responsibility, heading: "What it is responsible for"}
+      - {id: svc.order.features, heading: "Features it takes part in"}
+      - {id: svc.order.calls, heading: "What it calls"}
+      - {id: svc.order.called-by, heading: "What calls it"}
+      - {id: svc.order.dependencies, heading: "External dependencies"}
+      - {id: svc.order.where, heading: "Where it lives"}
+  - id: svc.kitchen
+    title: Kitchen service
+    page: services/kitchen.md
+    code:
+      - "services/kitchen/**"
+    sections:
+      - {id: svc.kitchen.responsibility, heading: "What it is responsible for"}
+      - {id: svc.kitchen.features, heading: "Features it takes part in"}
+      - {id: svc.kitchen.calls, heading: "What it calls"}
+      - {id: svc.kitchen.called-by, heading: "What calls it"}
+      - {id: svc.kitchen.where, heading: "Where it lives"}
+retired_ids:
+  - place-order.group-orders
+  - place-order.group-orders.journey

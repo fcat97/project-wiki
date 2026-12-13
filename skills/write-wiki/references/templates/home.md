@@ -16,7 +16,7 @@ describe the product to someone else.>
 - ***(unconfirmed)*** marks something inferred from the code that no document
   confirms. If you know it's right, delete the tag; the next update will
   keep your confirmation.
-- **Every section has an ID**, shown in grey after its heading, such as
+- **Every section has an ID**, shown as a small code label after its heading, such as
   `checkout.saved-cards`. IDs never change. Use one to point a teammate or
   an AI assistant at an exact section, e.g. *"elaborate `checkout.saved-cards`"*.
 - **Team notes** sections are written by people and never overwritten.

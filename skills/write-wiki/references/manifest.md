@@ -22,7 +22,7 @@ features:                      # one entry per feature page
     code: ["app/src/checkout/**"]           # see Code paths
     services: [svc.order]                   # multi-service only
     sections:                               # see Section entries
-      - {id: checkout.journey, heading: User journey}
+      - {id: checkout.journey, heading: "User journey"}
 services:                      # multi-service only
   - id: svc.order
     title: Order service
@@ -53,8 +53,14 @@ Get the commit with `git rev-parse HEAD` and its date with
 
 - `sections` lists **every** heading ID on the page except the page's own ID,
   in page order, each with its current heading text (without the ID).
-- A section on a split-out page (`features/<area>/<feature>/<sub-slug>.md`)
-  stays in its feature's list and adds `page: <that path>`.
+- **Always put the heading text in double quotes** (`heading: "Can someone
+  cancel?"`). Headings often contain `?`, `:` or `'`, which break YAML when
+  unquoted. Escape a `"` inside a heading as `\"`.
+- After writing `wiki.yaml`, re-read it and check it is valid YAML.
+- A section moved to its own page (`features/<area>/<feature>/<sub-slug>.md`)
+  keeps its entry and adds `moved_to: <that path>`; that page's title repeats
+  the section's ID. The sections on that page stay in the feature's list and
+  add `page: <that path>`.
 - `elaborated: true` marks a section a person asked to have expanded (see
   the elaborate workflow); later updates keep its level of detail. Omit the
   key when false.

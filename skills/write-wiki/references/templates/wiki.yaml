@@ -16,8 +16,8 @@ features:
       - "<folder glob this feature covers, e.g. app/src/checkout/**>"
     services: [<svc.service ids involved; omit for single-service projects>]
     sections:
-      - {id: <feature>.journey, heading: User journey}
-      - {id: <feature>.<sub-slug>, heading: <Sub-feature name>, elaborated: false}
+      - {id: <feature>.journey, heading: "User journey"}
+      - {id: <feature>.<sub-slug>, heading: "<Sub-feature name>", elaborated: false}
 services:
   - id: svc.<service>
     title: <Service name>
@@ -25,5 +25,5 @@ services:
     code:
       - "<services/name/**>"
     sections:
-      - {id: svc.<service>.responsibility, heading: What it is responsible for}
+      - {id: svc.<service>.responsibility, heading: "What it is responsible for"}
 retired_ids: []

@@ -64,6 +64,8 @@ card is declined, the shopper sees … and nothing is charged.">
 
 ## Where it lives `<feature>.where`
 
+Start with `<the class a newcomer should open first>`<, and why, in a few words>.
+
 - `<ClassOrFileName>`: <one sentence on its role in this feature>
 
 ## Sources `<feature>.sources`

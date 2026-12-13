@@ -80,7 +80,10 @@ doesn't apply rather than leaving it empty:
 7. **Rules and edge cases**: question-shaped H3s ("What happens if the card is
    declined?").
 8. **Related**: links to features and services, each with how it relates.
-9. **Where it lives**: class or file names, each with one sentence on its role.
+9. **Where it lives**: one line naming where to start ("Start with
+   `PlaceOrderHandler`: it holds every ordering rule"; one per side when
+   app and service both matter), then class or file names, each with one
+   sentence on its role.
 10. **Sources**: code paths and docs used.
 11. **Open questions and contradictions**.
 12. **Team notes** (only if people added one).
@@ -140,7 +143,8 @@ assistant, at an exact section.
 
 **Checklist**
 - Every H1–H3 on feature and service pages ends with its ID in backticks.
-- No ID appears twice in the wiki; none reuses a retired ID.
+- No ID appears twice in the wiki, except that a split-out page's title repeats
+  the ID of the heading it was moved from; none reuses a retired ID.
 - `wiki.yaml` matches the pages exactly.
 
 ## Version stamps

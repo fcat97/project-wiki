@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640" font-family="sans-serif">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <rect x="0" y="0" width="360" height="56" fill="#e5e7eb" stroke="#9ca3af"/>
+  <text x="16" y="34" font-size="18" fill="#374151">Today's menu</text>
+  <text x="344" y="34" font-size="12" fill="#374151" text-anchor="end">Orders close 11:00</text>
+  <rect x="16" y="72" width="328" height="64" rx="8" fill="#ffffff" stroke="#4b5563" stroke-dasharray="4 3"/>
+  <text x="32" y="98" font-size="14" fill="#374151">★ Order again: Paneer wrap + Mango lassi</text>
+  <text x="32" y="120" font-size="12" fill="#374151">£7.40 · tap to choose a pickup time</text>
+  <rect x="16" y="152" width="328" height="72" rx="6" fill="#e5e7eb" stroke="#9ca3af"/>
+  <text x="32" y="182" font-size="15" fill="#374151">Paneer wrap</text>
+  <text x="32" y="204" font-size="12" fill="#374151">Spiced paneer, mint yoghurt · £5.20</text>
+  <rect x="290" y="172" width="40" height="32" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+  <text x="310" y="194" font-size="18" fill="#374151" text-anchor="middle">+</text>
+  <rect x="16" y="236" width="328" height="72" rx="6" fill="#e5e7eb" stroke="#9ca3af"/>
+  <text x="32" y="266" font-size="15" fill="#374151">Chicken katsu bowl</text>
+  <text x="32" y="288" font-size="12" fill="#374151">Rice, katsu sauce, pickles · £6.10</text>
+  <rect x="290" y="256" width="40" height="32" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+  <text x="310" y="278" font-size="18" fill="#374151" text-anchor="middle">+</text>
+  <rect x="16" y="320" width="328" height="72" rx="6" fill="#f3f4f6" stroke="#d1d5db"/>
+  <text x="32" y="350" font-size="15" fill="#9ca3af">Lentil soup</text>
+  <text x="32" y="372" font-size="12" fill="#9ca3af">Sold out</text>
+  <rect x="16" y="404" width="328" height="72" rx="6" fill="#e5e7eb" stroke="#9ca3af"/>
+  <text x="32" y="434" font-size="15" fill="#374151">Mango lassi</text>
+  <text x="32" y="456" font-size="12" fill="#374151">£2.20</text>
+  <rect x="290" y="424" width="40" height="32" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+  <text x="310" y="446" font-size="18" fill="#374151" text-anchor="middle">+</text>
+  <rect x="0" y="560" width="360" height="80" fill="#e5e7eb" stroke="#9ca3af"/>
+  <text x="16" y="590" font-size="13" fill="#374151">2 items · £7.40</text>
+  <rect x="160" y="574" width="184" height="44" rx="8" fill="#4b5563"/>
+  <text x="252" y="601" font-size="15" fill="#ffffff" text-anchor="middle">Choose pickup time</text>
+</svg>
