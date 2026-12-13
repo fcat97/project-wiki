@@ -1,0 +1,17 @@
+{
+  "name": "project-wiki",
+  "owner": {
+    "name": "fcat97",
+    "url": "https://github.com/fcat97"
+  },
+  "metadata": {
+    "description": "project-wiki: business-level, git-versioned wikis of your codebase for new developers and product managers."
+  },
+  "plugins": [
+    {
+      "name": "project-wiki",
+      "source": "./",
+      "description": "Say \"document this project as a wiki\" and get a business-level, git-versioned wiki of every feature, updated incrementally as the code changes."
+    }
+  ]
+}
