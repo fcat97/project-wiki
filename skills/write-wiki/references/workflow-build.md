@@ -76,6 +76,11 @@ any wireframe SVGs, the section list for `wiki.yaml`, glossary terms, and
 any contradictions or unconfirmed statements. Without subagents, write the
 features one at a time, finishing each page before starting the next.
 
+**Wait for every subagent to finish** and collect its result before moving
+on. Never end your turn, report, or run the self-check while a subagent is
+still running: in non-interactive runs the session can end and its work is
+lost.
+
 Then write, yourself:
 
 1. Service pages (multi-service), making sure "What it calls" and "What calls
