@@ -59,7 +59,11 @@ service pages.
 
 **Checklist**
 - Every feature and service page is linked from the map; no dead entries.
-- The summary names the product and its users.
+- Every map entry has its one-line question after the link, not just a link.
+- The summary names the product **and who uses it**. If no doc says who, give
+  your best reading from the code (language, screens, wording) tagged
+  `*(unconfirmed)*`. Never leave the audience out: a product manager's first
+  question is who it's for.
 - The stamp shows the same commit as `wiki.yaml`.
 
 ## Feature pages
