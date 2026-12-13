@@ -1,0 +1,105 @@
+# Diagrams and wireframes
+
+Pictures explain journeys, flows and screens faster than text. Use them where
+they help, keep them small, and make sure they render on GitHub, GitLab and
+in Obsidian without plugins.
+
+## Mermaid diagrams
+
+- Use Mermaid only, in fenced blocks marked `mermaid`. No images of diagrams,
+  no other diagram languages.
+- Pick the type by purpose:
+  - **flowchart** (`flowchart TD`) for a user journey with branches;
+  - **sequenceDiagram** for a request or job, from start to finish;
+  - **flowchart LR** for a service map;
+  - **stateDiagram-v2** for something with a lifecycle (an order going from
+    placed → preparing → ready → collected).
+- Keep each diagram under about 15 nodes. If it's bigger, split it by
+  sub-feature rather than cramming it.
+- Label nodes and arrows in business words ("Kitchen confirms"), with
+  technical names only where a developer needs them (participant names in
+  sequence diagrams may be service or component names).
+- Put a one-sentence takeaway right under each diagram, saying what the
+  reader should notice.
+- Avoid characters that break Mermaid in labels: wrap labels containing
+  `( ) [ ] { } : ;` or `#` in double quotes, and don't use `end` as a bare
+  node name.
+- At summary level, draw one diagram per **main** flow, not per endpoint.
+
+## Request flows
+
+For backend features, the "How a request flows" section has a
+`sequenceDiagram` that starts where the request (or trigger: a schedule, a
+queue message) enters and ends where the response (or result) leaves.
+
+- Participants: the caller (user, app, other service), the components it
+  passes through in this repository, and external systems (database, payment
+  provider, other services). Five to eight participants is usual.
+- Show the **main failure path** with an `alt`/`else` block (payment declined,
+  slot full), and describe the others in words below the diagram.
+- Show asynchronous steps (events, queues) with dotted arrows (`-->>`) and say
+  in the text that the caller doesn't wait for them.
+- Background jobs: start the diagram with the trigger ("Every day at 06:00")
+  instead of a request.
+
+```mermaid
+sequenceDiagram
+    participant App as Mobile app
+    participant Order as Order service
+    participant Kitchen as Kitchen service
+    App->>Order: Place order (menu items, slot)
+    alt Slot has space
+        Order-->>App: Order placed
+        Order-->>Kitchen: New order (event)
+    else Slot is full
+        Order-->>App: Pick another slot
+    end
+```
+
+*The app gets its answer immediately; the kitchen hears about the order a
+moment later.*
+
+## Service maps
+
+On the home page of a multi-service project, one `flowchart LR` shows every
+service in this repository and the external systems they depend on.
+
+- Solid arrows (`-->`) for requests, dotted arrows (`-.->`) for events or
+  queues, labelled with what flows ("orders", "menu updates").
+- Data stores as cylinders: `db[("Orders database")]`.
+- Services from other repositories and external systems as plain rounded
+  nodes, marked "(external)".
+- Make each service node link to its page by naming it the same as on the
+  service list below the map.
+
+## Wireframes
+
+A wireframe is a low-fidelity sketch of a screen, so a product manager can
+picture it. One per **main** screen at summary level.
+
+- **Format:** an SVG file in `assets/wireframes/<screen-slug>.svg`, linked
+  from the page as an image with descriptive alt text, followed by the
+  caption *Sketch, not pixel-accurate.*
+- **Canvas:** `viewBox="0 0 360 640"` for mobile screens, `0 0 1280 800` for
+  web and desktop.
+- **First element:** a full-size white background
+  `<rect width="100%" height="100%" fill="#ffffff"/>`, so the sketch stays
+  legible on dark themes.
+- **Style:** grey boxes (`#e5e7eb` fill, `#9ca3af` stroke), dark grey text
+  (`#374151`), one accent colour at most for the primary button. Text in
+  `font-family="sans-serif"`. No external fonts, images, scripts or links.
+- **Content:** derive the layout from the screen's layout or component code.
+  Use the screen's real labels and strings (from string resources or the
+  component code), with example data where the screen shows user content.
+  Leave out decoration.
+- Keep it simple: header, main content blocks, primary actions. A dozen
+  shapes is usually enough.
+- Start from `templates/wireframe.svg`.
+
+## Deeplinks and routes
+
+Each screen's "Opens from" line lists how it can be reached from outside
+the app: deeplinks (`tiffin://orders/{id}`), universal or app links
+(`https://tiffin.example/orders/{id}`), or a web URL route
+(`/orders/:id`). Write "in-app only" when there is none. Where to find them
+for each platform is in `project-kinds.md` under Frontend.
