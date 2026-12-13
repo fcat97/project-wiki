@@ -1,0 +1,29 @@
+# The wiki's feature map. Written and read by the write-wiki skill; safe for
+# people to read. Format rules: references/manifest.md.
+format: 1
+source:
+  commit: <full 40-character SHA of the commit this wiki describes>
+  date: <YYYY-MM-DD of that commit>
+wiki_dir: docs/wiki
+doc_sources:
+  - <path of each existing doc used as a source, e.g. README.md>
+features:
+  - id: <feature>
+    title: <Feature name>
+    area: <Area name>
+    page: features/<area>/<feature>.md
+    code:
+      - "<folder glob this feature covers, e.g. app/src/checkout/**>"
+    services: [<svc.service ids involved; omit for single-service projects>]
+    sections:
+      - {id: <feature>.journey, heading: User journey}
+      - {id: <feature>.<sub-slug>, heading: <Sub-feature name>, elaborated: false}
+services:
+  - id: svc.<service>
+    title: <Service name>
+    page: services/<service>.md
+    code:
+      - "<services/name/**>"
+    sections:
+      - {id: svc.<service>.responsibility, heading: What it is responsible for}
+retired_ids: []

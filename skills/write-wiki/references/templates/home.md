@@ -1,0 +1,42 @@
+# <Product name> wiki
+
+> **Describes commit `<short sha>` (<YYYY-MM-DD>).** To see how far behind
+> the code this wiki is, run `git rev-list --count <short sha>..HEAD` in the
+> repository. `0` means it is up to date.
+
+<2–4 sentences: what the product is, who uses it, and the main value it gives
+them. A product manager who reads only this paragraph should be able to
+describe the product to someone else.>
+
+## How to read this wiki
+
+- **Start with a feature** in the map below. Each page opens with a short
+  brief, then the user's journey, screens or request flow, and ends with
+  where the feature lives in the code.
+- ***(unconfirmed)*** marks something inferred from the code that no document
+  confirms. If you know it's right, delete the tag; the next update will
+  keep your confirmation.
+- **Every section has an ID**, shown in grey after its heading, such as
+  `checkout.saved-cards`. IDs never change. Use one to point a teammate or
+  an AI assistant at an exact section, e.g. *"elaborate `checkout.saved-cards`"*.
+- **Team notes** sections are written by people and never overwritten.
+
+## Features
+
+### <Area name>
+
+- [<Feature name>](features/<area>/<feature>.md): <the question this page answers>
+
+## Services
+<!-- optional: only for projects with several services -->
+
+<Mermaid graph of services: solid arrows for requests, dotted arrows for
+events/queues, cylinders for shared data stores. Under ~15 nodes. One
+sentence takeaway below it.>
+
+- [<Service name>](services/<service>.md): <what it is responsible for>
+
+## Glossary and history
+
+- [Glossary](glossary.md): every product term, explained once
+- [Changelog](CHANGELOG.md): what changed in each wiki update
