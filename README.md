@@ -2,126 +2,170 @@
 
 *A wiki of your project that new teammates can actually read.*
 
-When a developer or product manager joins a project, they need to learn what
-the product does, how users move through it, and where each feature lives in
-the code. project-wiki is a skill for Claude Code, Codex and Gemini CLI that
-reads your codebase and its existing docs, and writes a **business-level
-wiki** of every major feature, stamped with the git commit it describes. When
-the code changes, it updates only the pages that are affected.
+Joining a project usually means weeks of asking "what does this do?" and "where
+is that in the code?". **project-wiki** is a skill for AI coding assistants
+(Claude Code, Codex and Gemini CLI) that reads your codebase and its existing
+docs and writes a **plain-language wiki of every feature**, for new developers
+and product managers alike.
 
-## What it does
+It describes what the product does, how users move through it, and where each
+feature lives in the code. It does this with diagrams and screen sketches
+rather than pasted code. The wiki is tied to a git commit, so when the code
+changes, one sentence updates just the pages that are affected.
 
-- **Explains features, not files.** Every feature page opens with a plain
-  brief, then the user's journey, screen sketches and deeplinks (apps) or the
-  request flow (services), and ends with where the feature lives in the code.
-- **Draws what helps.** Mermaid journeys, request sequences and service maps,
-  plus low-fidelity SVG wireframes of the main screens.
-- **Is honest about guesses.** Anything about *why* a feature exists that no
-  document confirms is tagged *(unconfirmed)*; docs that contradict the code
-  are flagged.
-- **Stays current.** The wiki records its commit; "update the wiki" reads what
-  changed since then and rewrites only the affected sections.
-- **Lets you point at any section.** Every section has a stable ID such as
-  `place-order.rules.cancellation`, so you can ask an assistant to
-  *"elaborate `place-order.rules.cancellation`"*.
-- **Shows you first.** Nothing is written until you've approved an outline,
-  an update plan or a preview.
+## Quick start
 
-Here's the start of a page from the example wiki,
-[examples/tiffin-wiki/features/ordering/place-order.md](examples/tiffin-wiki/features/ordering/place-order.md):
+1. **Install** (Claude Code):
 
-```markdown
-# Place an order `place-order`
+   ```
+   /plugin marketplace add fcat97/project-wiki
+   /plugin install project-wiki@project-wiki
+   ```
 
-*Content last changed at commit `3f9c2d1` (committed 2026-12-10). Checked against the commit on the [home page](../../README.md).*
+   Then run `/reload-plugins` or restart Claude Code.
 
-Tiffin lets office staff order lunch from today's canteen menu and choose a
-15-minute pickup slot, such as 12:30–12:45. When someone places an order,
-Tiffin first holds a place for them in that slot, so a slot can never take
-more orders than the kitchen can prepare, then tells the kitchen to start.
-Orders close at 11:00 each day; after that the menu is view-only.
+2. **Open your project** in Claude Code and say:
 
-## User journey `place-order.journey`
-...
-```
+   > document this project as a wiki
 
-## Install
+3. **Review the outline** it shows you: the areas, features and services it
+   found. Rename, merge or drop anything, then approve.
 
-**Claude Code:**
+4. **Read the result** in `docs/wiki/README.md`, then commit it. The skill
+   never commits for you.
 
-```
-/plugin marketplace add fcat97/project-wiki
-/plugin install project-wiki@project-wiki
-```
-
-On Claude Code 2.1.275 or later, in one step:
-`/plugin install project-wiki --marketplace fcat97/project-wiki`.
-Details: [docs/install-claude.md](docs/install-claude.md).
-
-**Codex CLI:** clone this repo and link the skill into `~/.agents/skills/`.
-See [docs/install-codex.md](docs/install-codex.md).
-
-**Gemini CLI** (untested in 0.1.0): `gemini extensions install https://github.com/fcat97/project-wiki`.
-See [docs/install-gemini.md](docs/install-gemini.md).
-
-## Use it
-
-In your project's folder, say:
-
-| Say | What happens |
-|---|---|
-| **document this project as a wiki** | Surveys the code and docs, shows you an outline of areas, features and services, and writes the wiki once you approve. |
-| **update the wiki** | Finds what changed since the wiki's commit, shows you an update plan, and rewrites only the affected sections. |
-| **update the wiki for checkout** | Re-checks one feature against the current code. |
-| **elaborate `checkout.saved-cards`** | Writes a deeper version of that one section, after showing you a preview. |
-
-Explicit triggers: `/project-wiki:write-wiki` in Claude Code, `$write-wiki` in
-Codex.
-
-The first build is **summary level**: about 10–40 feature pages, a diagram
-per main flow, a wireframe per main screen. Ask for more detail in the outline,
-or elaborate any section later.
+Later, when the code has moved on, say **update the wiki**.
 
 ## What you get
 
+Every feature gets its own page:
+
+- **A brief.** What the feature does and why, in a few sentences anyone can
+  follow.
+- **The user's journey.** The steps a person takes, usually as a diagram.
+- **Screens and deeplinks** (apps and websites). Simple wireframe sketches of
+  the main screens, plus the links that open them.
+- **Request flow** (backends). What happens from the moment a request arrives
+  until the response goes out, including what happens when it fails.
+- **Business rules.** Limits, deadlines and edge cases, in plain words.
+- **Where it lives.** The main classes and folders, so a developer knows where
+  to start reading.
+- **Open questions.** Things the code doesn't explain, and guesses marked
+  *(unconfirmed)*.
+
+Projects made of several services also get a **service map** and one page per
+service, covering what it does, what it calls and what calls it.
+
 ```
 docs/wiki/
-  README.md                     home: product summary, feature map, service map, commit stamp
+  README.md                     home: summary, feature map, service map, commit stamp
   features/<area>/<feature>.md  one page per feature
   services/<service>.md         one page per service (multi-service projects)
   glossary.md                   every product term, explained once
   CHANGELOG.md                  what changed in each update, in product terms
   assets/wireframes/*.svg       screen sketches
-  wiki.yaml                     the feature map that makes incremental updates work
+  wiki.yaml                     the feature map that makes updates work
 ```
 
-How pages are organised, how IDs work, and what happens to your own edits:
-[docs/wiki-format.md](docs/wiki-format.md). A complete example:
-[examples/tiffin-wiki](examples/tiffin-wiki/README.md).
+👉 **See a complete example:** [examples/tiffin-wiki](examples/tiffin-wiki/README.md),
+a wiki for a made-up office lunch-ordering app.
 
-## Viewing it
+## Things you can say
 
-The wiki is plain Markdown with Mermaid diagrams and SVG images, so it works
-without a build step:
+| Say | What happens |
+|---|---|
+| **document this project as a wiki** | Surveys the code and docs, shows you an outline, and writes the wiki once you approve it. |
+| **update the wiki** | Finds what changed since the wiki's commit, shows you a plan, and rewrites only the affected sections. |
+| **update the wiki for checkout** | Re-checks one feature against the current code. |
+| **elaborate `checkout.saved-cards`** | Writes a deeper version of that one section, after showing you a preview. |
 
-- **GitHub and GitLab** render everything in the browser.
-- **Obsidian**: open the wiki folder (or your repo) as a vault.
-- **VS Code**: the built-in Markdown preview shows pages and wireframes;
-  Mermaid diagrams need a Mermaid preview extension.
+You can also call the skill by name: `/project-wiki:write-wiki` in Claude
+Code, or `$write-wiki` in Codex.
+
+**Section IDs.** Every heading ends with a short ID, such as
+`place-order.rules.cancellation`. IDs never change, so you can copy one from
+the page and ask for that section to be expanded.
+
+## Install
+
+| Assistant | How |
+|---|---|
+| **Claude Code** | `/plugin marketplace add fcat97/project-wiki`, then `/plugin install project-wiki@project-wiki`. See [docs/install-claude.md](docs/install-claude.md). |
+| **Codex CLI** | Clone this repo and link `skills/write-wiki` into `~/.agents/skills/`. See [docs/install-codex.md](docs/install-codex.md). |
+| **Gemini CLI** | `gemini extensions install https://github.com/fcat97/project-wiki`. This hasn't been tested yet; see [docs/install-gemini.md](docs/install-gemini.md). |
+
+**Trying a local copy in Claude Code** (for example, while editing the skill):
+
+```bash
+claude --plugin-dir /path/to/project-wiki
+```
+
+## Before you run it
+
+- **Your project must be a git repository with at least one commit.** The
+  wiki records the commit it describes. If you have uncommitted changes, the
+  skill documents the last commit and ignores them.
+- **Large projects take a while.** A small app takes a few minutes. A large
+  repository with dozens of features can take much longer and use a lot of
+  your plan's usage: in testing, a 30-feature project cost about US$56 at API
+  prices. Start with the summary level, which is the default, and elaborate
+  only the sections you need.
+- **Nothing is written until you approve.** You always see an outline, an
+  update plan or a preview first.
+
+## Viewing the wiki
+
+The wiki is plain Markdown with Mermaid diagrams and SVG images, so there is
+nothing to build:
+
+- **GitHub and GitLab** show everything, diagrams included, right in the
+  browser.
+- **Obsidian:** open the wiki folder, or your whole repo, as a vault.
+- **VS Code:** the built-in Markdown preview shows pages and wireframes. For
+  the diagrams, add a Mermaid preview extension.
+
+## Your edits are safe
+
+- **Team notes are yours.** Anything under a `## Team notes` heading at the
+  end of a page is never changed.
+- **Other hand edits** are kept unless the code behind them changes. When the
+  code has changed, the code wins, and your old text is quoted in the update
+  report so nothing is silently lost.
+
+More on page layout, IDs and updates: [docs/wiki-format.md](docs/wiki-format.md).
 
 ## What it won't do
 
-- Paste code into the wiki. Class and file names appear as pointers; a short
-  excerpt only when a reader truly can't follow without it. Secrets are never
-  copied.
-- Present a guess as fact, or quietly pick between a doc and the code.
-- Document uncommitted changes. The wiki describes a commit.
-- Write outside the wiki folder, or to `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`.
-- Commit, push or publish. It suggests a commit message.
-- Overwrite **Team notes**. Your other hand edits are kept unless the code
-  behind them changes; then the code wins and your old text is quoted in the
-  update report.
+- **Paste code into the wiki.** Class and file names appear as pointers. A
+  short excerpt appears only when a reader truly can't follow without one.
+- **Copy secrets.** API keys, tokens, passwords and connection strings are
+  never written to the wiki.
+- **Pass off a guess as fact.** Guesses are tagged *(unconfirmed)*. When a
+  document and the code disagree, both are shown and the mismatch is flagged.
+- **Write outside the wiki folder.** It never touches `CLAUDE.md`, `AGENTS.md`
+  or `GEMINI.md`.
+- **Commit, push or publish.** It suggests a commit message, and you decide.
+
+## Troubleshooting
+
+- **"It asked for permission to read files in `~/.claude/plugins/cache`."**
+  Those files are the skill's own rules. Allow the read once, or add
+  `Read(~/.claude/plugins/cache/project-wiki/**)` to `permissions.allow` in
+  `~/.claude/settings.json`.
+- **"Update says the wiki isn't committed."** Commit the wiki folder first.
+  Updates compare against the committed version, so they can tell your edits
+  apart from the skill's.
+- **"Update can't find the wiki's commit."** This happens after a rebase or a
+  squash. The skill will offer to rebuild, and it keeps your Team notes.
+
+## Contributing
+
+Issues and pull requests are welcome. The skill itself is
+[skills/write-wiki/SKILL.md](skills/write-wiki/SKILL.md), plus its
+[references](skills/write-wiki/references/). The design behind it is in
+[docs/superpowers/specs](docs/superpowers/specs/2026-12-13-project-wiki-design.md).
+Before a release, follow [docs/release-checklist.md](docs/release-checklist.md).
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE).
+[MIT](LICENSE) © 2026 fcat97
