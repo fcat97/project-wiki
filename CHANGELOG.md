@@ -19,8 +19,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   itself. Turn it off with `PROJECT_WIKI_REMINDERS=off`.
 - **`write-wiki` changes.** It leaves `progress.md` alone, and the home page
   links to it.
-- Tested with Claude Code 2.1.353 on Linux. Codex and Gemini were not tested
-  for this release.
+- Tested with Claude Code 2.1.353 on Linux, and Codex CLI 0.177.4 for "what's
+  next". Gemini was not tested.
 
 ## 0.1.0 · 2026-12-14
 

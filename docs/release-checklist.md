@@ -27,13 +27,15 @@ Projects used (throwaway clones): a Flutter app (6 pages), a Go server + Chrome 
 
 | # | Scenario | Claude Code | Codex | Gemini |
 |---|---|---|---|---|
-| P1 | First run with a seed overview: valid stamp, footer, legend; Next up ≤ 7 lines; done areas collapsed; seed kept; only progress.md written | ☐ | ☐ | – |
-| P2 | Incremental update: new plan shows as 📝; report and commit message; no other transcripts read | ☐ | – | – |
-| P3 | Hand edits survive: reworded line, `(pinned)` status, hand-written node | ☐ | – | – |
-| P4 | Chat decision captured under the right node with `chat <date>` | ☐ | – | – |
-| P5 | "What's next" answers from the file and writes nothing | ☐ | ☐ | – |
-| P6 | Live reminders: stale message shown once; manual `/compact` blocked once, then allowed | ☐ | – | – |
-| P7 | write-wiki update leaves progress.md untouched; home links it | ☐ | – | – |
+| P1 | First run with a seed overview: valid stamp, footer, legend; Next up ≤ 7 lines; done areas collapsed; seed kept; only progress.md written | ☑ | – | – |
+| P2 | Incremental update: new plan shows as 📝; report and commit message; no other transcripts read | ☑ | – | – |
+| P3 | Hand edits survive: reworded line, `(pinned)` status, hand-written node | ☑ | – | – |
+| P4 | Chat decision captured under the right node with `chat <date>` | ☑ | – | – |
+| P5 | "What's next" answers from the file and writes nothing | ☑ | ☑ | – |
+| P6 | Live reminders: stale message shown once; manual `/compact` blocked once, then allowed | ☑ | – | – |
+| P7 | write-wiki update leaves progress.md untouched; home links it | ☑ (rebuild links it; update on a non-standard home page kept the file but didn't add the link) | – | – |
+
+Tested 2026-12-21 with Claude Code 2.1.353 (Sonnet for P1–P5 and P7, Haiku for P6) and Codex CLI 0.177.4 (P5), on throwaway clones of a 77-commit multi-module project and a toy app. P1 cost about US$0.29; each update about US$0.15–0.22.
 
 ## Rendering (by a person)
 
