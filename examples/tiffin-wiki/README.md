@@ -75,3 +75,4 @@ informed through events, so neither waits for the other.*
 
 - [Glossary](glossary.md): every product term, explained once
 - [Changelog](CHANGELOG.md): what changed in each wiki update
+- [Progress](progress.md): where each feature stands, what's next, and why

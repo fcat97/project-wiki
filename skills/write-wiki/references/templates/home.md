@@ -48,3 +48,5 @@ sentence takeaway below it.>
 
 - [Glossary](glossary.md): every product term, explained once
 - [Changelog](CHANGELOG.md): what changed in each wiki update
+<!-- optional: only when progress.md exists in the wiki folder -->
+- [Progress](progress.md): where each feature stands, what's next, and why

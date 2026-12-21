@@ -1,0 +1,11 @@
+{
+  "description": "project-wiki: remind the user when progress.md looks stale. Reminders only; never updates anything.",
+  "hooks": {
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/remind.sh\"", "timeout": 5 } ] }
+    ],
+    "PreCompact": [
+      { "hooks": [ { "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/remind.sh\"", "timeout": 5 } ] }
+    ]
+  }
+}

@@ -78,20 +78,87 @@ a wiki for a made-up office lunch-ordering app.
 | **update the wiki** | Finds what changed since the wiki's commit, shows you a plan, and rewrites only the affected sections. |
 | **update the wiki for checkout** | Re-checks one feature against the current code. |
 | **elaborate `checkout.saved-cards`** | Writes a deeper version of that one section, after showing you a preview. |
+| **update progress** | Updates `progress.md`: what's done, in flight, waiting on you and next, plus decisions from this conversation. |
+| **what's next** | Answers from `progress.md` without changing anything. |
 
-You can also call the skill by name: `/project-wiki:write-wiki` in Claude
-Code, or `$write-wiki` in Codex.
+You can also call the skills by name: `/project-wiki:write-wiki` and
+`/project-wiki:track-progress` in Claude Code, or `$write-wiki` and
+`$track-progress` in Codex.
 
 **Section IDs.** Every heading ends with a short ID, such as
 `place-order.rules.cancellation`. IDs never change, so you can copy one from
 the page and ask for that section to be expanded.
+
+## Track progress
+
+On a big project it's easy to lose track of what's done, what's next, and why a
+feature exists at all. The **track-progress** skill keeps one file,
+`docs/wiki/progress.md`, a tree of features, tasks and subtasks. Each line has:
+
+- a status;
+- a one-line "what it's for";
+- links to the design, plan and wiki page;
+- the decisions that shaped it, including ones made in your chat with the
+  assistant.
+
+```
+## Next up
+- 🟡 Delay alerts: push a notice when an order runs late → [wiki](…)
+- 👤 Ask the kitchen team to approve the 10:30 menu cut-off → [rules](…)
+
+## Tree
+- **Ordering**
+  - 🟡 **Track an order** `order-tracking` — lets someone see where their lunch is without phoning the kitchen
+    - 🟡 Delay alerts · Plan 2 Task 3
+      - 💡 2026-12-10 — alert only after 10 minutes late · why: early alerts were noise · chat 2026-12-10
+```
+
+See the full example: [examples/tiffin-wiki/progress.md](examples/tiffin-wiki/progress.md).
+
+- **Say "update progress"** after a merge, after finishing a plan, or before
+  a long conversation gets summarised.
+- **Say "what's next"** to get an answer from the file without changing it.
+- **It writes without asking.** Review the change with `git diff`, then
+  commit. It never commits for you.
+- **Your edits stay.** It changes statuses and adds new items. It never
+  rewrites your wording or deletes anything. End a line with `(pinned)` to
+  lock its status.
+
+### Reminders (Claude Code only)
+
+The plugin includes a small hook. When the file looks out of date, it shows
+you one line. **It never runs the update itself**, because running it
+automatically would re-read the conversation and use up your context. The
+messages are:
+
+- `📋 Progress may be stale: 3 commit(s) and 1 doc(s) changed since it was last updated. Say "update progress" when ready.`
+- `📋 Progress may be stale: it was tracked on another history. Say "update progress" when ready.`
+- `📋 This conversation is getting long. Decisions made here may not be in progress.md yet. Say "update progress" before it gets summarised.`
+- `📋 progress.md isn't updated. Say "update progress", or run /compact again to skip.`
+
+The last one appears once per session, when you type `/compact` while the
+file is stale. Run `/compact` again to go ahead. Automatic summaries are
+never stopped. Before any summary, the hook also asks the summary to keep
+decisions word for word.
+
+A repository without `progress.md` never gets reminders. The same state is
+never reminded twice.
+
+**Settings,** in the `env` block of Claude Code's `settings.json`:
+
+- `PROJECT_WIKI_REMINDERS=off` turns reminders off.
+- `PROJECT_WIKI_CONTEXT_TOKENS=150000` changes when a conversation counts as
+  long. The value is a number of tokens.
+
+Codex and Gemini have no hooks, so you get no reminders there. Say the phrase
+yourself.
 
 ## Install
 
 | Assistant | How |
 |---|---|
 | **Claude Code** | `/plugin marketplace add fcat97/project-wiki`, then `/plugin install project-wiki@project-wiki`. See [docs/install-claude.md](docs/install-claude.md). |
-| **Codex CLI** | Clone this repo and link `skills/write-wiki` into `~/.agents/skills/`. See [docs/install-codex.md](docs/install-codex.md). |
+| **Codex CLI** | Clone this repo and link `skills/write-wiki` and `skills/track-progress` into `~/.agents/skills/`. See [docs/install-codex.md](docs/install-codex.md). |
 | **Gemini CLI** | `gemini extensions install https://github.com/fcat97/project-wiki`. This hasn't been tested yet; see [docs/install-gemini.md](docs/install-gemini.md). |
 
 **Trying a local copy in Claude Code** (for example, while editing the skill):
@@ -160,9 +227,12 @@ More on page layout, IDs and updates: [docs/wiki-format.md](docs/wiki-format.md)
 
 ## Contributing
 
-Issues and pull requests are welcome. The skill itself is
-[skills/write-wiki/SKILL.md](skills/write-wiki/SKILL.md), plus its
-[references](skills/write-wiki/references/). The design behind it is in
+Issues and pull requests are welcome. The skills are
+[skills/write-wiki/SKILL.md](skills/write-wiki/SKILL.md) and
+[skills/track-progress/SKILL.md](skills/track-progress/SKILL.md), plus their
+references. The reminder hook is [hooks/remind.sh](hooks/remind.sh); its tests
+run with `sh tests/remind.test.sh` and `sh tests/skill.test.sh`, and the hook
+behaviour they rely on is recorded in [docs/hook-facts.md](docs/hook-facts.md). The design behind it is in
 [docs/superpowers/specs](docs/superpowers/specs/2026-12-13-project-wiki-design.md).
 Before a release, follow [docs/release-checklist.md](docs/release-checklist.md).
 

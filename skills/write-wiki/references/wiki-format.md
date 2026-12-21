@@ -24,6 +24,7 @@ docs/wiki/
   services/<service>.md         only when the project has several services
   glossary.md
   CHANGELOG.md
+  progress.md                   kept by track-progress, not a wiki page (optional)
   assets/wireframes/<screen-slug>.svg
   wiki.yaml                     the feature map (see manifest.md)
 ```

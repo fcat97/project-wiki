@@ -71,8 +71,14 @@ Below, `WIKI` is the wiki folder (`wiki_dir` in `wiki.yaml`) and `C` is
 
 1. `W = git log -1 --format=%H -G'^[[:space:]]+commit:' -- WIKI/wiki.yaml` is the last
    commit where the wiki was written by this skill.
-2. `git diff W..HEAD -- WIKI ':(exclude)WIKI/wiki.yaml'` shows what people changed by
-   hand since then.
+2. `git diff W..HEAD -- WIKI ':(exclude)WIKI/wiki.yaml' ':(exclude)WIKI/progress.md'`
+   shows what people changed by hand since then. `progress.md` is kept by
+   track-progress: it is not a wiki page, so never edit it, delete it, list it in
+   `wiki.yaml`, or treat its changes as hand edits. If it exists and the home
+   page doesn't link to it yet, add this line under "Glossary and history" (or
+   at the end of the home page if that section is missing) and mention it in
+   your report:
+   `- [Progress](progress.md): where each feature stands, what's next, and why`
 3. For each affected page, note which sections have hand edits. Then apply
    these rules:
    - **The code behind the section changed: code wins.** Rewrite the section
