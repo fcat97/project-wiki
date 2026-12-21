@@ -6,6 +6,8 @@
 # unexpected condition exits 0 silently.
 #
 # Settings: PROJECT_WIKI_REMINDERS=off turns reminders off.
+#           PROJECT_WIKI_CONTEXT_TOKENS sets the long-conversation threshold
+#           (default 150000).
 
 [ "${PROJECT_WIKI_REMINDERS:-on}" = off ] && exit 0
 command -v git >/dev/null 2>&1 || exit 0
@@ -17,6 +19,12 @@ TAB=$(printf '\t')
 
 MSG_STALE='📋 Progress may be stale: %s commit(s) and %s doc(s) changed since it was last updated. Say "update progress" when ready.'
 MSG_OTHER='📋 Progress may be stale: it was tracked on another history. Say "update progress" when ready.'
+MSG_LONG='📋 This conversation is getting long. Decisions made here may not be in progress.md yet. Say "update progress" before it gets summarised.'
+MSG_BLOCK='📋 progress.md isn'"'"'t updated. Say "update progress", or run /compact again to skip.'
+SUMMARY_INSTRUCTION='When summarising, keep word for word every decision made in this conversation together with its reason, and every item deferred for later or left for the user to do.'
+
+THRESHOLD=${PROJECT_WIKI_CONTEXT_TOKENS:-150000}
+case "$THRESHOLD" in ''|*[!0-9]*) THRESHOLD=150000 ;; esac
 
 # json_field <name>: the unescaped string value of <name> in INPUT, or empty.
 json_field() {
@@ -142,6 +150,29 @@ stale_message() {
   printf '%s' "$msg"
 }
 
+# context_tokens <transcript>: the context size reported by the latest
+# assistant line that carries usage, or 0 when unknown.
+context_tokens() {
+  [ -f "$1" ] || { echo 0; return; }
+  line=$(tail -n 200 "$1" 2>/dev/null | grep '"usage"' | tail -n 1)
+  [ -n "$line" ] || { echo 0; return; }
+  total=0
+  for k in input_tokens cache_creation_input_tokens cache_read_input_tokens; do
+    n=$(printf '%s' "$line" | grep -o "\"$k\"[[:space:]]*:[[:space:]]*[0-9]*" | head -n 1 | sed 's/.*://; s/[^0-9]//g')
+    total=$((total + ${n:-0}))
+  done
+  echo "$total"
+}
+
+# long_message <session> <transcript>: the long-conversation reminder if it
+# should be shown now (and records it as shown), else nothing.
+long_message() {
+  [ "$(context_tokens "$2")" -gt "$THRESHOLD" ] || return 0
+  [ -n "$(state_get "long:$1")" ] && return 0
+  state_set "long:$1" shown
+  printf '%s' "$MSG_LONG"
+}
+
 main() {
   event=$(json_field hook_event_name)
   cwd=$(json_field cwd)
@@ -151,11 +182,31 @@ main() {
   git -C "$root" rev-parse -q --verify HEAD >/dev/null 2>&1 || exit 0
   tracker=$(find_tracker "$root")
   [ -n "$tracker" ] || exit 0
+  session=$(json_field session_id)
+  session=${session:--}
 
   case "$event" in
     Stop)
-      msg=$(stale_message "$root" "$tracker")
+      stale=$(stale_message "$root" "$tracker")
+      long=$(long_message "$session" "$(json_field transcript_path)")
+      if [ -n "$stale" ] && [ -n "$long" ]; then msg="$stale
+$long"; else msg="$stale$long"; fi
       [ -n "$msg" ] && printf '{"systemMessage":%s}\n' "$(json_string "$msg")"
+      ;;
+    PreCompact)
+      long_shown=$(state_get "long:$session")
+      state_del "long:$session"
+      if [ "$(json_field trigger)" = manual ] && [ -z "$long_shown" ] &&
+         [ -z "$(state_get "compactblock:$session")" ]; then
+        sha=$(tracked_sha "$root/$tracker")
+        counts=$(stale_counts "$root" "$tracker" "$sha")
+        if [ "$counts" != "0 0" ]; then
+          state_set "compactblock:$session" shown
+          printf '{"decision":"block","reason":%s}\n' "$(json_string "$MSG_BLOCK")"
+          exit 0
+        fi
+      fi
+      printf '%s\n' "$SUMMARY_INSTRUCTION"
       ;;
   esac
   exit 0

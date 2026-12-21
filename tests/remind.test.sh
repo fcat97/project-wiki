@@ -161,6 +161,83 @@ new_data; R=$(mkrepo off); write_tracker "$R" "$(head_sha "$R")"; commit_change 
 OUT=$(stop_json "$R" | PROJECT_WIKI_REMINDERS=off CLAUDE_PLUGIN_DATA="$DATA" sh "$HOOK" 2>"$TMP/stderr"); RC=$?
 expect_silent "reminders off"
 
+# --- long conversations and PreCompact ------------------------------------
+
+SUMMARY='When summarising, keep word for word every decision made in this conversation together with its reason, and every item deferred for later or left for the user to do.'
+
+# mk_transcript <file> <context tokens>: a transcript whose last assistant
+# line reports <context tokens>; 0 writes no usage at all.
+mk_transcript() {
+  {
+    echo '{"type":"user","message":{"role":"user","content":"hi"}}'
+    if [ "$2" -gt 0 ]; then
+      echo '{"type":"assistant","message":{"usage":{"input_tokens":5,"cache_creation_input_tokens":5,"cache_read_input_tokens":5,"output_tokens":1}}}'
+      printf '{"type":"assistant","message":{"usage":{"input_tokens":2,"cache_creation_input_tokens":1000,"cache_read_input_tokens":%s,"output_tokens":4,"output_tokens_details":{"thinking_tokens":0}}}}\n' $(($2 - 1002))
+    else
+      echo '{"type":"assistant","message":{"content":"no usage here"}}'
+    fi
+    echo '{"type":"system","subtype":"turn_duration"}'
+  } > "$1"
+}
+
+fresh_repo() { R=$(mkrepo "$1"); write_tracker "$R" "$(head_sha "$R")"; }
+stale_repo() { R=$(mkrepo "$1"); write_tracker "$R" "$(head_sha "$R")"; commit_change "$R" 2; }
+
+T_LONG="$TMP/long.jsonl"; mk_transcript "$T_LONG" 160000
+T_MID="$TMP/mid.jsonl"; mk_transcript "$T_MID" 20000
+T_NONE="$TMP/nousage.jsonl"; mk_transcript "$T_NONE" 0
+
+new_data; fresh_repo long
+run_hook "$(stop_json "$R" s1 "$T_LONG")"; expect_contains "long conversation" 'getting long'
+expect_contains "long conversation (copy)" 'Decisions made here may not be in progress.md yet. Say \"update progress\" before it gets summarised.'
+run_hook "$(stop_json "$R" s1 "$T_LONG")"; expect_silent "long once per session"
+run_hook "$(stop_json "$R" s2 "$T_LONG")"; expect_contains "long again in another session" 'getting long'
+run_hook "$(precompact_json "$R" auto s1 "$T_LONG")"
+run_hook "$(stop_json "$R" s1 "$T_LONG")"; expect_contains "long again after compact" 'getting long'
+
+new_data; fresh_repo short
+run_hook "$(stop_json "$R" s1 "$T_MID")"; expect_silent "short conversation"
+
+new_data; fresh_repo nousage
+run_hook "$(stop_json "$R" s1 "$T_NONE")"; expect_silent "no usage line"
+
+new_data; fresh_repo threshold
+OUT=$(stop_json "$R" s1 "$T_MID" | PROJECT_WIKI_CONTEXT_TOKENS=10000 CLAUDE_PLUGIN_DATA="$DATA" sh "$HOOK" 2>"$TMP/stderr"); RC=$?
+expect_contains "threshold setting" 'getting long'
+
+new_data; fresh_repo badthreshold
+OUT=$(stop_json "$R" s1 "$T_LONG" | PROJECT_WIKI_CONTEXT_TOKENS=lots CLAUDE_PLUGIN_DATA="$DATA" sh "$HOOK" 2>"$TMP/stderr"); RC=$?
+expect_contains "bad threshold falls back to the default" 'getting long'
+
+new_data; stale_repo both
+run_hook "$(stop_json "$R" s1 "$T_LONG")"
+expect_contains "both reminders (stale)" 'Progress may be stale'
+expect_contains "both reminders (long)" 'getting long'
+case "$OUT" in *systemMessage*systemMessage*) bad "both reminders in one message" "$OUT" ;; *) ok "both reminders in one message" ;; esac
+
+new_data; stale_repo pc-auto
+run_hook "$(precompact_json "$R" auto s1 "$T_LONG")"
+if [ "$RC" -eq 0 ] && [ "$OUT" = "$SUMMARY" ]; then ok "precompact auto"; else bad "precompact auto" "rc=$RC out=[$OUT]"; fi
+
+new_data; stale_repo pc-manual
+run_hook "$(precompact_json "$R" manual s1 "$T_MID")"
+expect_contains "precompact manual blocks" '"decision":"block"'
+expect_contains "precompact manual blocks (copy)" "📋 progress.md isn't updated. Say \\\"update progress\\\", or run /compact again to skip."
+run_hook "$(precompact_json "$R" manual s1 "$T_MID")"
+if [ "$OUT" = "$SUMMARY" ]; then ok "precompact manual blocks once"; else bad "precompact manual blocks once" "out=[$OUT]"; fi
+
+new_data; fresh_repo pc-fresh
+run_hook "$(precompact_json "$R" manual s1 "$T_MID")"
+if [ "$OUT" = "$SUMMARY" ]; then ok "precompact manual fresh"; else bad "precompact manual fresh" "out=[$OUT]"; fi
+
+new_data; stale_repo pc-after-long
+run_hook "$(stop_json "$R" s1 "$T_LONG")"
+run_hook "$(precompact_json "$R" manual s1 "$T_LONG")"
+if [ "$OUT" = "$SUMMARY" ]; then ok "precompact manual after long reminder"; else bad "precompact manual after long reminder" "out=[$OUT]"; fi
+
+new_data; R=$(mkrepo pc-none)
+run_hook "$(precompact_json "$R" manual s1 "$T_LONG")"; expect_silent "precompact no tracker"
+
 # --- summary ---------------------------------------------------------------
 if [ "$FAILS" -eq 0 ]; then echo "# all passed"; exit 0; fi
 echo "# $FAILS failed"; exit 1
