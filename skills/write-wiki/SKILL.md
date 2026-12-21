@@ -9,7 +9,8 @@ description: >-
   as a wiki", "create the project wiki", "update the wiki", "bring the wiki
   up to date", "update the wiki for <feature>" or "elaborate <section id>".
   Do not use for editing a README, writing API reference docs, adding code
-  comments, or taking notes of a conversation.
+  comments, or taking notes of a conversation (to track progress, plans and
+  decisions, use track-progress).
 ---
 
 # Write wiki
@@ -29,6 +30,11 @@ code changes.
   (`checkout.saved-cards`) or by name.
 
 Not for: READMEs, API reference docs, code comments, conversation notes.
+To track progress, plans and decisions, use the track-progress skill.
+
+`progress.md` in the wiki folder belongs to track-progress, not to this skill.
+It is not a wiki page: never edit, delete or list it in `wiki.yaml`, and never
+treat its changes as hand edits.
 
 ## Pick the workflow
 

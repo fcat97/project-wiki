@@ -105,7 +105,9 @@ writing, read the old pages and keep (a) every "Team notes" section,
 unchanged, and (b) every statement whose `*(unconfirmed)*` tag a person
 removed, where the feature still exists and its code hasn't changed. Keep
 existing IDs for sections that still exist, and move the IDs of sections
-that no longer exist to `retired_ids`. Everything else is regenerated.
+that no longer exist to `retired_ids`. Carry `progress.md` over unchanged: it
+belongs to track-progress and is not a wiki page. Everything else is
+regenerated.
 
 ## Self-check
 
