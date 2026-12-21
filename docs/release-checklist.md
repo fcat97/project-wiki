@@ -23,6 +23,18 @@ Versions tested (0.1.0, 2026-12-14): Claude Code 2.1.346, Codex CLI 0.174.0. Gem
 
 Projects used (throwaway clones): a Flutter app (6 pages), a Go server + Chrome extension (10 pages), a large self-hosted web suite with three services (31 feature pages, 3 service pages). `–` = not run on that agent.
 
+## track-progress scenarios (0.2.0)
+
+| # | Scenario | Claude Code | Codex | Gemini |
+|---|---|---|---|---|
+| P1 | First run with a seed overview: valid stamp, footer, legend; Next up ≤ 7 lines; done areas collapsed; seed kept; only progress.md written | ☐ | ☐ | – |
+| P2 | Incremental update: new plan shows as 📝; report and commit message; no other transcripts read | ☐ | – | – |
+| P3 | Hand edits survive: reworded line, `(pinned)` status, hand-written node | ☐ | – | – |
+| P4 | Chat decision captured under the right node with `chat <date>` | ☐ | – | – |
+| P5 | "What's next" answers from the file and writes nothing | ☐ | ☐ | – |
+| P6 | Live reminders: stale message shown once; manual `/compact` blocked once, then allowed | ☐ | – | – |
+| P7 | write-wiki update leaves progress.md untouched; home links it | ☐ | – | – |
+
 ## Rendering (by a person)
 
 - ☐ A generated wiki pushed to a GitHub branch: pages, Mermaid diagrams and
@@ -34,3 +46,5 @@ Projects used (throwaway clones): a Flutter app (6 pages), a Go server + Chrome 
 - ☐ Version bumped in `.claude-plugin/plugin.json` and `gemini-extension.json`.
 - ☐ `CHANGELOG.md` has the release section with tested versions.
 - ☐ `claude plugin validate .` passes.
+- ☐ `sh tests/remind.test.sh` and `sh tests/skill.test.sh` pass (also under `dash`).
+- ☐ [docs/hook-facts.md](hook-facts.md) re-checked if Claude Code changed hook behaviour.

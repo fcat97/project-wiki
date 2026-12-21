@@ -5,6 +5,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## 0.2.0 · 2026-12-21
+
+- **New `track-progress` skill.** It keeps `docs/wiki/progress.md`: one tree
+  of features, tasks and subtasks. Each item shows its status, what it's for,
+  links to its design, plan and wiki page, and the decisions that shaped it,
+  including decisions made in the conversation. Say "update progress" or
+  "what's next".
+- **Reminders in Claude Code.** A hook shows one line when `progress.md`
+  looks stale: new commits, changed docs, or a long conversation. It also
+  stops a hand-typed `/compact` once, so decisions can be saved first, and asks
+  every summary to keep decisions word for word. It never runs the update
+  itself. Turn it off with `PROJECT_WIKI_REMINDERS=off`.
+- **`write-wiki` changes.** It leaves `progress.md` alone, and the home page
+  links to it.
+- Tested with Claude Code 2.1.353 on Linux. Codex and Gemini were not tested
+  for this release.
+
 ## 0.1.0 · 2026-12-14
 
 First release of the `write-wiki` skill.
