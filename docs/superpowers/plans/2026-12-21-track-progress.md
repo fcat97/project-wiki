@@ -304,7 +304,7 @@ The spec marks three facts unverified (§3, §11). Tasks 2–3 choose output cha
 
 ### Task 7: Acceptance run
 
-**Setup:** run on throwaway clones only. Clone a real multi-module project to `/tmp/pw-accept/a real project`. Copy its untracked `docs/PROJECT-OVERVIEW.md` into the clone, because `git clone` doesn't carry it. Clone this plugin repo to `/tmp/pw-accept/project-wiki`. Load the plugin under test from the working tree with `claude --plugin-dir <this repo>`, or the method Task 1 recorded.
+**Setup:** run on throwaway clones only. Clone a real multi-module project to `/tmp/pw-accept/project`. Copy its untracked `docs/PROJECT-OVERVIEW.md` into the clone, because `git clone` doesn't carry it. Clone this plugin repo to `/tmp/pw-accept/project-wiki`. Load the plugin under test from the working tree with `claude --plugin-dir <this repo>`, or the method Task 1 recorded.
 
 Each scenario is a short paid Claude session, driven the way Task 1 does it. Record the results in `docs/release-checklist.md`.
 
