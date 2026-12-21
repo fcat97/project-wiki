@@ -86,6 +86,10 @@ If the stamp is behind HEAD, say how many commits behind, and suggest "update pr
 - **When evidence conflicts,** pick the more conservative status (🟡 over ✅, ⏳ over ✅) and list the conflict in the report.
 - **No evidence** means the node keeps the status it already has.
 - **Branch:** update on the branch that is checked out.
+- **Everything is a node in the tree.**
+  - Every feature gets its own node with its "what it's for" line, done ones included: they go inside the `<details>` block, not into a summary.
+  - Every pending item (each deferred finding, each open question) is its own ⏳ node. Never write a count such as "Deferred minors (13)".
+  - No tables, and no "summarised" sections. The owner relies on the tree to remember what each done feature was for.
 - **Glance-able:**
   - "Next up" has at most about 7 lines.
   - A fully done area collapses into the `<details>` block at the bottom.

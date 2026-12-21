@@ -31,6 +31,10 @@ If `S` is not in the current branch's history (after a rebase, a squash, or a br
 
 Read everything: all doc folders, `git log --oneline` (the whole history), all branches, `wiki.yaml` if present, and the seed overview if the user agreed to use it.
 
+## Plans whose checkboxes are never ticked
+
+Many workflows execute a plan without ticking its checkboxes. When a plan's commits are merged to the default branch, the work is ✅, even if every box is still unticked. Unticked boxes count as "not started" only when the plan has no commits yet.
+
 ## When evidence conflicts
 
 Pick the more conservative status (🟡 over ✅, ⏳ over ✅, 📝 over 🟡) and list the conflict in the report, with both sources. Examples:

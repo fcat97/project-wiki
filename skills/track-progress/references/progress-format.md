@@ -51,6 +51,11 @@ Template: [templates/progress.md](templates/progress.md).
 
 The tree is a nested Markdown list, at most four levels deep: area → feature → task → subtask.
 
+- **Only list items.** No tables, and no "summarised" or "see the overview" sections.
+- **Every feature is a node,** done ones included: they sit inside the `<details>` block. A done feature still needs its "what it's for" line, because that line is how the owner remembers why it exists.
+- **Every pending item is its own node.** List each deferred finding or open question by name. Never a count.
+- **The status icon comes first** on every feature, task and subtask line. Areas have no status and no ID.
+
 - **Area:** `- **<Area name>**`, which groups features.
 - **Feature:** `- <status> **<Name>** \`<id>\` — <what it's for> · [design](…) [plan](…) [wiki](…)`
   - "What it's for" is one line, in the owner's terms: the problem it solves or who it serves, not how it works.
