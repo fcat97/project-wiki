@@ -238,6 +238,35 @@ if [ "$OUT" = "$SUMMARY" ]; then ok "precompact manual after long reminder"; els
 new_data; R=$(mkrepo pc-none)
 run_hook "$(precompact_json "$R" manual s1 "$T_LONG")"; expect_silent "precompact no tracker"
 
+# --- review fixes -----------------------------------------------------------
+
+new_data; R=$(mkrepo reedit); mkdir -p "$R/docs/plans"; write_tracker "$R" "$(head_sha "$R")"
+touch -t 202001010000 "$R/docs/wiki/progress.md"; echo one > "$R/docs/plans/p.md"
+run_hook "$(stop_json "$R")"; expect_contains "doc edit reminds" '1 doc(s)'
+touch "$R/docs/wiki/progress.md"                      # the user ran "update progress"
+run_hook "$(stop_json "$R")"; expect_silent "fresh after update"
+touch -t 203001010000 "$R/docs/plans/p.md"           # edited again, after the update
+run_hook "$(stop_json "$R")"; expect_contains "same doc edited again after an update reminds" '1 doc(s)'
+
+new_data; R=$(mkrepo example-only); mkdir -p "$R/examples/demo"
+write_tracker "$R" deadbeef; mv "$R/docs/wiki/progress.md" "$R/examples/demo/progress.md"
+printf 'format: 1\nsource:\n  commit: deadbeef\nwiki_dir: docs/wiki\n' > "$R/examples/demo/wiki.yaml"
+git -C "$R" add -A && git -C "$R" commit -qm example
+run_hook "$(stop_json "$R")"; expect_silent "stamped progress.md outside the wiki folder is ignored"
+
+new_data; R=$(mkrepo custom-dir); mkdir -p "$R/handbook"
+printf 'format: 1\nsource:\n  commit: abc\nwiki_dir: handbook\n' > "$R/handbook/wiki.yaml"
+write_tracker "$R" "$(head_sha "$R")"; mv "$R/docs/wiki/progress.md" "$R/handbook/progress.md"
+commit_change "$R" 2
+run_hook "$(stop_json "$R")"; expect_contains "tracker in a custom wiki_dir" '2 commit(s)'
+
+new_data; R=$(mkrepo nested-key); write_tracker "$R" "$(head_sha "$R")"; commit_change "$R" 2
+J=$(printf '{"session_id":"s1","cwd":"%s","hook_event_name":"Stop","background_tasks":[{"cwd":"/tmp","session_id":"other"}]}' "$(json_escape "$R")")
+run_hook "$J"; expect_contains "first occurrence of a key wins over a nested one" '2 commit(s)'
+
+crlf=$(grep -c "$(printf '\r')" "$HOOK"); attr=$(cd "$HERE/.." && git check-attr eol -- hooks/remind.sh | sed 's/.*: //')
+if [ "$crlf" = 0 ] && [ "$attr" = lf ]; then ok "hook has LF endings and .gitattributes pins eol=lf"; else bad "hook line endings" "crlf=$crlf eol=$attr"; fi
+
 # --- summary ---------------------------------------------------------------
 if [ "$FAILS" -eq 0 ]; then echo "# all passed"; exit 0; fi
 echo "# $FAILS failed"; exit 1

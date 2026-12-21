@@ -1,0 +1,4 @@
+# The hook must keep LF endings: with CRLF, sh fails with exit 2, which
+# Claude Code treats as "block" on Stop and PreCompact.
+*.sh text eol=lf
+hooks/** text eol=lf

@@ -26,20 +26,27 @@ SUMMARY_INSTRUCTION='When summarising, keep word for word every decision made in
 THRESHOLD=${PROJECT_WIKI_CONTEXT_TOKENS:-150000}
 case "$THRESHOLD" in ''|*[!0-9]*) THRESHOLD=150000 ;; esac
 
-# json_field <name>: the unescaped string value of <name> in INPUT, or empty.
+# json_field <name>: the unescaped string value of the first "<name>" key in
+# INPUT, or empty. The first occurrence is the top-level key: Claude Code
+# writes top-level fields before nested arrays such as background_tasks.
 json_field() {
-  printf '%s' "$INPUT" |
-    sed -n -E "s/.*\"$1\"[[:space:]]*:[[:space:]]*\"(([^\"\\\\]|\\\\.)*)\".*/\\1/p" |
-    head -n 1 |
-    awk '{
-      out = ""; s = $0
-      while ((i = index(s, "\\")) > 0) {
-        out = out substr(s, 1, i - 1); c = substr(s, i + 1, 1)
+  printf '%s' "$INPUT" | K="$1" awk '{
+    s = $0
+    if (!match(s, "\"" ENVIRON["K"] "\"[ \t]*:[ \t]*\"")) exit
+    s = substr(s, RSTART + RLENGTH); out = ""
+    while (length(s) > 0) {
+      c = substr(s, 1, 1)
+      if (c == "\"") break
+      if (c == "\\") {
+        c = substr(s, 2, 1)
         if (c == "n") c = "\n"; else if (c == "t") c = "\t"
-        out = out c; s = substr(s, i + 2)
-      }
-      printf "%s", out s
-    }'
+        s = substr(s, 3)
+      } else s = substr(s, 2)
+      out = out c
+    }
+    printf "%s", out
+    exit
+  }'
 }
 
 # has_stamp <file>: true when one of its first 5 lines is a tracker stamp.
@@ -48,14 +55,20 @@ has_stamp() {
 }
 
 # find_tracker <repo_root>: the tracker path relative to the root, or empty.
+# Same rule as the skill: <wiki_dir>/progress.md, where wiki_dir comes from a
+# write-wiki manifest (wiki.yaml with format: and source:), else docs/wiki.
 find_tracker() {
   if has_stamp "$1/docs/wiki/progress.md"; then
     printf '%s' docs/wiki/progress.md; return
   fi
   git -C "$1" -c core.quotePath=false ls-files --cached --others --exclude-standard \
-    -- 'progress.md' '*/progress.md' 2>/dev/null |
-    while IFS= read -r f; do
-      if has_stamp "$1/$f"; then printf '%s' "$f"; break; fi
+    -- 'wiki.yaml' '*/wiki.yaml' 2>/dev/null |
+    while IFS= read -r y; do
+      head -n 5 "$1/$y" 2>/dev/null | grep -q '^format:' || continue
+      head -n 5 "$1/$y" 2>/dev/null | grep -q '^source:' || continue
+      dir=$(sed -n -E 's/^wiki_dir:[[:space:]]*["'"'"']?([^"'"'"'#]*[^"'"'"'#[:space:]])["'"'"']?.*/\1/p' "$1/$y" | head -n 1)
+      [ -n "$dir" ] || continue
+      if has_stamp "$1/$dir/progress.md"; then printf '%s' "$dir/progress.md"; break; fi
     done
 }
 
@@ -139,7 +152,10 @@ stale_message() {
     msg=$MSG_OTHER; value="other|$head"
   else
     set -- "$1" "$2" $counts
-    [ "$3" = 0 ] && [ "$4" = 0 ] && return 0
+    if [ "$3" = 0 ] && [ "$4" = 0 ]; then
+      # Fresh: forget the last reminder, so the next change reminds again.
+      state_del "stale:$1"; return 0
+    fi
     # shellcheck disable=SC2059 # the format is a constant above
     msg=$(printf "$MSG_STALE" "$3" "$4")
     value="$head|$(changed_docs "$1" "$2" | tr '\n' '|')"
