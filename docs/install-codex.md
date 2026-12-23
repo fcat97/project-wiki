@@ -42,7 +42,7 @@ git -C ~/.local/share/project-wiki pull
 ## Uninstall
 
 ```bash
-rm ~/.agents/skills/write-wiki
+rm ~/.agents/skills/write-wiki ~/.agents/skills/track-progress
 rm -rf ~/.local/share/project-wiki
 ```
 

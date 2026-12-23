@@ -16,10 +16,12 @@ in Obsidian without plugins.
     placed → preparing → ready → collected).
 - Keep each diagram under about 15 nodes. If it's bigger, split it by
   sub-feature rather than cramming it.
-- Label nodes and arrows in business words ("Kitchen confirms", "Start
+- On a **README**, label nodes and arrows in business words ("Kitchen confirms", "Start
   indexing"), not endpoints or status codes (`POST /api/index/start`, `409`).
   Participant names in sequence diagrams may be service or component names.
   Describe failures by meaning ("Already indexing") rather than code.
+- On a **technical page**, use the real names of programs and modules, so a reader
+  can find them, but still say in words what flows between them.
 - Put a one-sentence takeaway right under each diagram, saying what the
   reader should notice.
 - Avoid characters that break Mermaid in labels: wrap labels containing
@@ -27,9 +29,36 @@ in Obsidian without plugins.
   node name.
 - At summary level, draw one diagram per **main** flow, not per endpoint.
 
+## The parts, and where each runs
+
+Every technical page leads with this one: a `flowchart LR` with **one
+`subgraph` per running program** (an app, a service, a job), and only its main
+modules inside. Most confusion for newcomers is about what runs where.
+
+- Outside systems are rounded nodes marked "(external)"; data stores are cylinders.
+- Number of main modules per program: one to four. Not every file.
+
+```mermaid
+flowchart LR
+    subgraph app["Mobile app"]
+        menu["ordering module"]
+    end
+    subgraph order["Order service"]
+        rules["ordering rules"] --> slots["slot ledger"]
+    end
+    subgraph kitchen["Kitchen service"]
+        queue["preparation queue"]
+    end
+    menu -->|"place order"| rules
+    slots --> db[("Orders database")]
+    rules -.->|"new order (event)"| queue
+```
+
+*Three programs take part; the kitchen is only told afterwards, by an event.*
+
 ## Request flows
 
-For backend features, the "How a request flows" section has a
+On a technical page, the "How it works, step by step" section has a
 `sequenceDiagram` that starts where the request (or trigger: a schedule, a
 queue message) enters and ends where the response (or result) leaves.
 
@@ -62,7 +91,7 @@ moment later.*
 
 ## Service maps
 
-On the home page of a multi-service project, one `flowchart LR` shows every
+In the system overview's technical page, one `flowchart LR` shows every
 service in this repository and the external systems they depend on.
 
 - Solid arrows (`-->`) for requests, dotted arrows (`-.->`) for events or
@@ -70,8 +99,10 @@ service in this repository and the external systems they depend on.
 - Data stores as cylinders: `db[("Orders database")]`.
 - Services from other repositories and external systems as plain rounded
   nodes, marked "(external)".
-- Make each service node link to its page by naming it the same as on the
-  service list below the map.
+- Name each service node the same as its topic, so readers can find its folder.
+- A second diagram (`flowchart TB`) shows the **module map**: arrows mean "uses",
+  read from the build files, never guessed. With more than about 15 modules, group
+  them by product.
 
 ## Wireframes
 

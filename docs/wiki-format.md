@@ -8,36 +8,38 @@ A complete example shows everything below in practice:
 
 ## Start at the home page
 
-`docs/wiki/README.md` says what the product is and who uses it, which commit
-the wiki describes, and lists every feature grouped by area. Multi-service
-projects also get a map of how the services talk to each other.
+`docs/wiki/README.md` says which product does what and who uses it, which commit
+the wiki describes, and lists every feature grouped by product.
 
 To see how far behind the code the wiki is, run the command shown in the
 home page's stamp (it counts commits since, ignoring the wiki's own). `0` means it's
 up to date; otherwise, ask the assistant to **update the wiki**.
 
-## Feature pages
+## One folder per feature
 
-Each page is written for a product manager first and a developer second:
+Features are grouped by product: `products/<product>/<feature>/`. A project with one
+product uses `features/<feature>/`. Anything that people of several products use, and
+services that serve several, are in `products/common/`.
 
-1. **The brief**: what the feature lets which users do, and its main limit.
-   If you only read this, you're still right.
-2. **User journey**: the steps, with real screen labels.
-3. **Screens** (apps): a sketch of each main screen and the deeplink or URL
-   that opens it.
-4. **How a request flows** (services): from the request coming in to the
-   response going out, including what happens when it fails.
-5. **Sub-features**, **rules and edge cases** (as questions), and **related**
-   pages.
-6. **Where it lives**: where to start in the code, then the classes and files
-   involved, each with a sentence on its role.
-7. **Sources**, and **open questions and contradictions**.
+**`README.md` is for the business and product team.** It has the brief, the user's
+journey, sketches of the screens, rules and edge cases as questions, related features
+and open questions. It has no class names or file paths. See
+[Place an order](../examples/tiffin-wiki/products/ordering-app/place-order/README.md).
 
-See [Place an order](../examples/tiffin-wiki/features/ordering/place-order.md).
+**`technical.md` is for engineers.** It leads with a diagram of the parts and where each
+runs, then how it works step by step, what it connects to, settings and secrets, tests,
+deployment, decisions, and your specs and plans. See
+[the same feature for engineers](../examples/tiffin-wiki/products/ordering-app/place-order/technical.md).
 
-Service pages (multi-service projects) say what each service is responsible
-for, which features it takes part in, and what it calls and what calls it.
-See [Order service](../examples/tiffin-wiki/services/order.md).
+- **Services are folders too**, like the
+  [Order service](../examples/tiffin-wiki/products/common/order-service/README.md).
+- **The system overview** shows [how everything fits
+  together](../examples/tiffin-wiki/products/common/system-overview/technical.md),
+  with one line on what each module is for.
+- **Each setting is described once**, on the page of the program that reads it. Other
+  pages link there. Secrets are listed by name, with who to ask, never with a value.
+- **Specs, plans and guides are linked with a state:** Current, Partly outdated,
+  Replaced, Not built, or Not checked.
 
 ## Section IDs
 
@@ -53,7 +55,7 @@ chat, or a prompt:
 
 - *"elaborate `place-order.rules.cancellation`"* asks project-wiki to write a
   deeper version of that section. Long expansions move to their own page,
-  like [Delay alerts](../examples/tiffin-wiki/features/ordering/order-tracking/delay-alerts.md).
+  like [Delay alerts](../examples/tiffin-wiki/products/ordering-app/order-tracking/delay-alerts.md).
 - Any AI assistant can find the section by searching the wiki for the ID.
 
 In the browser, every heading also has an ordinary link (click the heading on
@@ -69,8 +71,8 @@ When no doc says why, the wiki's reading of it ends with ***(unconfirmed)***.
   confirmation unless the code behind that sentence changes.
 - **To correct one**, edit the sentence and commit.
 - When a doc and the code disagree, the page describes the code and lists the
-  mismatch under "Open questions and contradictions", so someone can fix
-  whichever is wrong.
+  mismatch under "Open questions" on the technical page, or on the README when it
+  needs a business decision, so someone can fix whichever is wrong.
 
 ## Your own edits
 
@@ -79,7 +81,8 @@ refuses to run on uncommitted wiki changes so it can tell your edits apart
 from its own.
 
 - **Team notes**: a `## Team notes` section at the end of a page is yours. The
-  skill never touches it, except to add the section's ID to its heading
+  skill never rewords it. It only corrects links to moved wiki pages, and adds the
+  section's ID to its heading
   (e.g. ``## Team notes `place-order.team-notes` ``). Headings you add inside
   it don't need IDs.
 - **Commit the skill's output before you edit it.** Updates find your edits
@@ -93,5 +96,5 @@ from its own.
 
 `CHANGELOG.md` lists what changed in the product at each update, in plain
 words. `wiki.yaml` is the feature map the skill uses: which code each feature
-covers, every section ID, and the commit the wiki describes. You don't need
+covers, which sections people edited, every section ID, and the commit the wiki describes. You don't need
 to edit it, but it's readable if you're curious.

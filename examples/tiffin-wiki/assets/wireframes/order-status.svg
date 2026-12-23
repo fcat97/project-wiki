@@ -13,11 +13,9 @@
   <text x="64" y="295" font-size="15" fill="#9ca3af">Ready to collect</text>
   <rect x="16" y="336" width="328" height="64" rx="6" fill="#e5e7eb" stroke="#9ca3af"/>
   <text x="32" y="362" font-size="13" fill="#374151">Running late: should be ready</text>
-  <text x="32" y="384" font-size="13" fill="#374151">around 12:50</text>
+  <text x="32" y="384" font-size="13" fill="#374151">around 13:00</text>
   <rect x="16" y="420" width="328" height="88" rx="6" fill="#e5e7eb" stroke="#9ca3af"/>
   <text x="32" y="448" font-size="13" fill="#374151">Paneer wrap</text>
   <text x="32" y="470" font-size="13" fill="#374151">Mango lassi</text>
   <text x="328" y="494" font-size="13" fill="#374151" text-anchor="end">£7.40</text>
-  <rect x="16" y="568" width="328" height="48" rx="8" fill="#ffffff" stroke="#4b5563"/>
-  <text x="180" y="598" font-size="15" fill="#374151" text-anchor="middle">Cancel order (until 11:00)</text>
 </svg>

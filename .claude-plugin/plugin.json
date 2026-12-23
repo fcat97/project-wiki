@@ -1,7 +1,7 @@
 {
   "name": "project-wiki",
-  "version": "0.2.0",
-  "description": "A wiki of your project that new teammates can actually read. Say \"document this project as a wiki\" and get a business-level, git-versioned wiki of every feature: journeys, screens, request flows, service maps and where each feature lives in the code. Plus a progress tracker: what's done, what's next, and why, with reminders when it goes stale.",
+  "version": "0.3.0",
+  "description": "A wiki of your project that new teammates can actually read. Say \"document this project as a wiki\" and get one folder per feature, grouped by product: a plain-language README for the business team and a diagram-first technical page for engineers, versioned to git. Plus a progress tracker: what's done, what's next, and why, with reminders when it goes stale.",
   "author": { "name": "fcat97", "url": "https://github.com/fcat97" },
   "license": "MIT",
   "keywords": ["documentation", "wiki", "onboarding", "architecture", "product", "mermaid"]

@@ -1,8 +1,9 @@
 # Writing standard
 
-The wiki is read by **new developers and product managers** who don't know
-the project yet. Write for a smart reader with zero context. If a sentence
-only makes sense to someone who has read the code, it's the wrong sentence.
+READMEs are read by the **business and product team**, and technical pages by
+**engineers**, including one in their first week. Neither knows the project yet. Write for a smart reader with zero context. If a sentence
+only makes sense to someone who has read the code, it's the wrong sentence, on
+either page.
 
 ## The rules
 
@@ -12,12 +13,10 @@ only makes sense to someone who has read the code, it's the wrong sentence.
 2. **Answer first.** The first paragraph answers the reader's first question:
    what does this do, for whom, and what's the main limit? Background comes
    after.
-3. **Business language in the body.** Talk about shoppers, orders, menus and
-   refunds, not controllers, repositories and DTOs. Technical names belong in
-   "Where it lives", "Sources" and diagrams. The same goes for endpoints,
-   HTTP status codes, file names, ports, build flags and tooling: put them in
-   "Where it lives", "Sources" or the "For developers" list, not in briefs,
-   journeys or rules. Platform and build features still get a plain-language
+3. **Business language in READMEs.** Talk about shoppers, orders, menus and
+   refunds, not controllers, repositories and DTOs. Technical names belong on
+   the technical page. The same goes for endpoints,
+   HTTP status codes, file names, ports, build flags, settings and tooling. Platform and build features still get a plain-language
    brief and journey ("the Linux app ships as a single file you can run").
 4. **Explain every term** the first time it appears, in plain words, or link
    it to the glossary. Spell out acronyms on first use.
@@ -39,7 +38,11 @@ only makes sense to someone who has read the code, it's the wrong sentence.
    sentence.
 10. **Don't pad.** No "This page describes…", no summary of the summary, no
     restating the heading.
-11. **No code walkthroughs.** Explain behaviour in words. Follow the code
+11. **On technical pages, show before you tell.** Lead with a diagram or table, and
+    use a sentence only for what it can't show. Explain a technical term the first
+    time ("a queue: a waiting line of work"). Say which program something happens
+    in. Stay with main topics, and link to the spec for the rest.
+12. **No code walkthroughs.** Explain behaviour in words. Follow the code
     policy in `wiki-format.md`.
 
 ## Before and after
@@ -64,8 +67,8 @@ Wiki style (do):
 > kitchen to start preparing it. If the slot fills up while they're
 > ordering, they're asked to pick another one; nothing is charged.
 
-The class names are still useful, but they go in "Where it lives", each with
-a sentence on its role.
+The technical page says the same thing for engineers, as a diagram of the app, the
+order service and the kitchen service, with the two or three files to open first.
 
 **2. A guessed reason.**
 
@@ -86,7 +89,8 @@ Before finishing a page, read it as a newcomer and confirm:
 
 1. Could a product manager new to this product explain what this feature
    does and for whom, from the brief alone?
-2. Could a new developer say which files to open first?
+2. Could an engineer in their first week say, from the technical page, which
+   programs take part, what they need to run it, and which file to open first?
 3. Is every guess about intent tagged `*(unconfirmed)*`?
 
 If any answer is no, rewrite until it's yes.
