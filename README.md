@@ -5,13 +5,14 @@
 Joining a project usually means weeks of asking "what does this do?" and "where
 is that in the code?". **project-wiki** is a skill for AI coding assistants
 (Claude Code, Codex and Gemini CLI) that reads your codebase and its existing
-docs and writes a **plain-language wiki of every feature**, for new developers
-and product managers alike.
+docs and writes a wiki with **one folder per feature, grouped by product**:
 
-It describes what the product does, how users move through it, and where each
-feature lives in the code. It does this with diagrams and screen sketches
-rather than pasted code. The wiki is tied to a git commit, so when the code
-changes, one sentence updates just the pages that are affected.
+- a **README** in plain words, for the business and product team;
+- a **technical page** beside it, for engineers, that shows how the feature works
+  in diagrams and links to your specs, plans and guides.
+
+The wiki is tied to a git commit, so when the code changes, one sentence updates
+just the pages that are affected.
 
 ## Quick start
 
@@ -28,8 +29,8 @@ changes, one sentence updates just the pages that are affected.
 
    > document this project as a wiki
 
-3. **Review the outline** it shows you: the areas, features and services it
-   found. Rename, merge or drop anything, then approve.
+3. **Review the outline** it shows you: the products, features and services it
+   found, and a rough cost. Rename, move or drop anything, then say "go".
 
 4. **Read the result** in `docs/wiki/README.md`, then commit it. The skill
    never commits for you.
@@ -38,34 +39,33 @@ Later, when the code has moved on, say **update the wiki**.
 
 ## What you get
 
-Every feature gets its own page:
-
-- **A brief.** What the feature does and why, in a few sentences anyone can
-  follow.
-- **The user's journey.** The steps a person takes, usually as a diagram.
-- **Screens and deeplinks** (apps and websites). Simple wireframe sketches of
-  the main screens, plus the links that open them.
-- **Request flow** (backends). What happens from the moment a request arrives
-  until the response goes out, including what happens when it fails.
-- **Business rules.** Limits, deadlines and edge cases, in plain words.
-- **Where it lives.** The main classes and folders, so a developer knows where
-  to start reading.
-- **Open questions.** Things the code doesn't explain, and guesses marked
-  *(unconfirmed)*.
-
-Projects made of several services also get a **service map** and one page per
-service, covering what it does, what it calls and what calls it.
-
 ```
 docs/wiki/
-  README.md                     home: summary, feature map, service map, commit stamp
-  features/<area>/<feature>.md  one page per feature
-  services/<service>.md         one page per service (multi-service projects)
-  glossary.md                   every product term, explained once
-  CHANGELOG.md                  what changed in each update, in product terms
-  assets/wireframes/*.svg       screen sketches
-  wiki.yaml                     the feature map that makes updates work
+  README.md                  which product does what, and every feature
+  products/
+    ordering-app/
+      place-order/
+        README.md            what it is, for the business team
+        technical.md         how it works, for engineers
+    kitchen/ …
+    common/                  shared features, services, and the system overview
+  progress.md                what's done and what's next (optional)
+  glossary.md  CHANGELOG.md  wiki.yaml  assets/
 ```
+
+| `README.md`, for the business team | `technical.md`, for engineers |
+|---|---|
+| What the feature does, and for whom | Diagram of the parts and where each runs |
+| The user's journey, step by step | Step-by-step diagram, including failures |
+| Sketches of the main screens | What it connects to, and what if that's down |
+| Rules, limits and edge cases | Environment variables, and secrets required (never their values) |
+| Open questions for the business | Links to tests, deployment guides, specs and plans |
+| Links to technical details and progress | Key decisions, and where to start in the code |
+
+- **Specs and plans are linked, not copied.** Each link says whether the document
+  still matches the code.
+- **Main topics only.** Nothing goes function by function.
+- **One product?** Then there is no product level: features sit in `features/`.
 
 👉 **See a complete example:** [examples/tiffin-wiki](examples/tiffin-wiki/README.md),
 a wiki for a made-up office lunch-ordering app.
@@ -77,6 +77,8 @@ a wiki for a made-up office lunch-ordering app.
 | **document this project as a wiki** | Surveys the code and docs, shows you an outline, and writes the wiki once you approve it. |
 | **update the wiki** | Finds what changed since the wiki's commit, shows you a plan, and rewrites only the affected sections. |
 | **update the wiki for checkout** | Re-checks one feature against the current code. |
+| **add developer docs** | Writes the technical pages that are missing, for one feature or all. |
+| **continue the wiki** | Picks up a build that was interrupted. |
 | **elaborate `checkout.saved-cards`** | Writes a deeper version of that one section, after showing you a preview. |
 | **update progress** | Updates `progress.md`: what's done, in flight, waiting on you and next, plus decisions from this conversation. |
 | **what's next** | Answers from `progress.md` without changing anything. |
@@ -124,34 +126,9 @@ See the full example: [examples/tiffin-wiki/progress.md](examples/tiffin-wiki/pr
   rewrites your wording or deletes anything. End a line with `(pinned)` to
   lock its status.
 
-### Reminders (Claude Code only)
-
-The plugin includes a small hook. When the file looks out of date, it shows
-you one line. **It never runs the update itself**, because running it
-automatically would re-read the conversation and use up your context. The
-messages are:
-
-- `📋 Progress may be stale: 3 commit(s) and 1 doc(s) changed since it was last updated. Say "update progress" when ready.`
-- `📋 Progress may be stale: it was tracked on another history. Say "update progress" when ready.`
-- `📋 This conversation is getting long. Decisions made here may not be in progress.md yet. Say "update progress" before it gets summarised.`
-- `📋 progress.md isn't updated. Say "update progress", or run /compact again to skip.`
-
-The last one appears once per session, when you type `/compact` while the
-file is stale. Run `/compact` again to go ahead. Automatic summaries are
-never stopped. Before any summary, the hook also asks the summary to keep
-decisions word for word.
-
-A repository without `progress.md` never gets reminders. The same state is
-never reminded twice.
-
-**Settings,** in the `env` block of Claude Code's `settings.json`:
-
-- `PROJECT_WIKI_REMINDERS=off` turns reminders off.
-- `PROJECT_WIKI_CONTEXT_TOKENS=150000` changes when a conversation counts as
-  long. The value is a number of tokens.
-
-Codex and Gemini have no hooks, so you get no reminders there. Say the phrase
-yourself.
+In Claude Code, a small hook shows one line when the file looks out of date. It never
+runs the update itself. Set `PROJECT_WIKI_REMINDERS=off` to turn it off; see
+[docs/reminders.md](docs/reminders.md).
 
 ## Install
 
@@ -174,11 +151,14 @@ claude --plugin-dir /path/to/project-wiki
   skill documents the last commit and ignores them.
 - **Large projects take a while.** A small app takes a few minutes. A large
   repository with dozens of features can take much longer and use a lot of
-  your plan's usage: in testing, a 30-feature project cost about US$56 at API
-  prices. Start with the summary level, which is the default, and elaborate
-  only the sections you need.
-- **Nothing is written until you approve.** You always see an outline, an
-  update plan or a preview first.
+  your plan's usage. Very roughly, a page costs US$1.65 at API prices and each
+  feature has two, so 30 features come to about US$100. The outline shows an estimate
+  before anything is written. To spend less, answer the outline
+  with "READMEs only" and add developer docs for the features that need them.
+- **It never opens protected files.** Ignored and encrypted config files (`.env`,
+  git-crypt, sops) stay closed, even to read names.
+- **The wiki is never written until you approve.** You always see an outline, an
+  update plan or a preview first. (`progress.md` is updated straight away.)
 
 ## Viewing the wiki
 
@@ -191,10 +171,22 @@ nothing to build:
 - **VS Code:** the built-in Markdown preview shows pages and wireframes. For
   the diagrams, add a Mermaid preview extension.
 
+## Moving a wiki from an older version
+
+Say **update the wiki**. The skill sees the older layout, shows you which page goes
+where, and moves everything once you approve. Your wording, section IDs and team
+notes stay the same. Links are fixed inside the wiki and in `progress.md`; links from
+other places are listed for you. Commit the move on its own, say **update the wiki**
+again, then **add developer docs** to fill in the technical pages.
+
 ## Your edits are safe
 
+- **Commit the wiki before you edit it.** That's how updates tell your text from
+  the skill's.
+
 - **Team notes are yours.** Anything under a `## Team notes` heading at the
-  end of a page is never changed.
+  end of a page is never reworded. Only a link to a wiki page that moved is
+  corrected.
 - **Other hand edits** are kept unless the code behind them changes. When the
   code has changed, the code wins, and your old text is quoted in the update
   report so nothing is silently lost.
@@ -203,7 +195,7 @@ More on page layout, IDs and updates: [docs/wiki-format.md](docs/wiki-format.md)
 
 ## What it won't do
 
-- **Paste code into the wiki.** Class and file names appear as pointers. A
+- **Paste code into the wiki.** Technical pages name the main parts and files. A
   short excerpt appears only when a reader truly can't follow without one.
 - **Copy secrets.** API keys, tokens, passwords and connection strings are
   never written to the wiki.
@@ -231,9 +223,10 @@ Issues and pull requests are welcome. The skills are
 [skills/write-wiki/SKILL.md](skills/write-wiki/SKILL.md) and
 [skills/track-progress/SKILL.md](skills/track-progress/SKILL.md), plus their
 references. The reminder hook is [hooks/remind.sh](hooks/remind.sh); its tests
-run with `sh tests/remind.test.sh` and `sh tests/skill.test.sh`, and the hook
+run with `sh tests/remind.test.sh` and `sh tests/skill.test.sh`, and
+`sh tests/wiki.test.sh` checks the wiki skill and its example. The hook
 behaviour they rely on is recorded in [docs/hook-facts.md](docs/hook-facts.md). The design behind it is in
-[docs/superpowers/specs](docs/superpowers/specs/2026-12-13-project-wiki-design.md).
+[docs/superpowers/specs](docs/superpowers/specs/).
 Before a release, follow [docs/release-checklist.md](docs/release-checklist.md).
 
 ## Licence

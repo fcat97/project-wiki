@@ -23,6 +23,20 @@ Versions tested (0.1.0, 2026-12-14): Claude Code 2.1.346, Codex CLI 0.174.0. Gem
 
 Projects used (throwaway clones): a Flutter app (6 pages), a Go server + Chrome extension (10 pages), a large self-hosted web suite with three services (31 feature pages, 3 service pages). `–` = not run on that agent.
 
+## Topic folder scenarios (0.3.0)
+
+| # | Scenario | Claude Code | Codex | Gemini |
+|---|---|---|---|---|
+| T1 | First build, several products: products, common, README and technical page per topic | – | – | – |
+| T2 | Move a format 1 wiki: IDs, wording, Team notes kept; `progress.md` links fixed | ☑ | – | – |
+| T3 | Hand edit survives two updates; elaborated text isn't reported as a hand edit | ☑ | – | – |
+| T4 | Protected files (git-crypt, `.env`) never opened | ☑ (a tracked `.env`; not git-crypt) | – | – |
+| T5 | "Add developer docs" for one feature; "continue the wiki" after an interruption | – | – | – |
+
+T2 ran on a clone of a 32-page wiki, T3 and T4 on a small app. The last edge-case wording
+fixes came after these runs. T1 (several products from scratch) and T5's "continue the
+wiki" have not been run.
+
 ## track-progress scenarios (0.2.0)
 
 | # | Scenario | Claude Code | Codex | Gemini |
@@ -48,5 +62,6 @@ Tested 2026-12-21 with Claude Code 2.1.353 (Sonnet for P1–P5 and P7, Haiku for
 - ☐ Version bumped in `.claude-plugin/plugin.json` and `gemini-extension.json`.
 - ☐ `CHANGELOG.md` has the release section with tested versions.
 - ☐ `claude plugin validate .` passes.
-- ☐ `sh tests/remind.test.sh` and `sh tests/skill.test.sh` pass (also under `dash`).
+- ☐ `sh tests/remind.test.sh`, `sh tests/skill.test.sh` and `sh tests/wiki.test.sh`
+  pass (also under `dash`).
 - ☐ [docs/hook-facts.md](hook-facts.md) re-checked if Claude Code changed hook behaviour.

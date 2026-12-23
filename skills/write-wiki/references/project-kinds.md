@@ -4,6 +4,12 @@ How to find a project's features quickly, by kind of project, without reading
 every file. A project can be several kinds at once (a monorepo with a mobile
 app and services): survey each part and combine them into one outline.
 
+## Protected files
+
+List them first, before opening any config file: `before-writing.md`, check 1.
+Setting names come from the code that reads them, typed declarations, `*.example`
+files and docs, never from a protected file.
+
 ## Detecting the kind
 
 Look at the repository root and one or two levels down:
@@ -61,22 +67,22 @@ Look at the repository root and one or two levels down:
 ## Microservices in one repo
 
 - One wiki for the whole repository.
-- Each service gets a service page. Find services from `docker-compose`,
+- Each service gets a topic folder. Find services from `docker-compose`,
   Kubernetes/Helm manifests, or top-level folders that each have their own
   build file and entry point.
 - **Connections:** outgoing HTTP or gRPC clients and their base URLs or
   service names, message topics and queues published and consumed, shared
   databases, and environment variables naming other services.
 - A feature whose journey crosses services (place order → order service →
-  kitchen service) gets **one** feature page with a cross-service sequence
-  diagram, linked from every service page involved.
-- The home page gets a service map.
+  kitchen service) is **one** topic; its technical page has the cross-service
+  sequence diagram, and every service involved links to it.
+- The system overview gets the service map.
 
 ## Service in its own repo
 
 - The wiki covers only this repository.
 - Other services appear as external participants in diagrams and as rows in
-  "What it calls" / "What calls it", inferred from clients, API specs,
+  "What it connects to", inferred from clients, API specs,
   message topics and configuration. Don't read other repositories.
 - Note in the brief which other services it depends on, by name.
 
@@ -93,6 +99,26 @@ Look at the repository root and one or two levels down:
   deployment or request paths through the infrastructure.
 - Adapt the page shape rather than refusing; omit sections that don't apply.
 
+## Modules, settings and deployment
+
+For technical pages and the system overview:
+
+- **Modules:** read the workspace or root build file (`settings.gradle`,
+  `package.json` workspaces, `pnpm-workspace.yaml`, `go.work`, `Cargo.toml`,
+  `*.sln`), then each module's own build file for what it depends on. One line
+  each is enough: what it is for and who uses it.
+- **Settings:** search code for reads (`process.env`, `import.meta.env`, `env.NAME`
+  in Workers, `System.getenv`, `BuildConfig`, `os.environ`, `os.Getenv`,
+  `@Value`, `ENV` and `ARG` in Dockerfiles, `environment:` in compose files) and
+  typed declarations of them. Command-line options and saved preferences count too,
+  when people running the program change them. Leave out settings only tests use.
+- **Outside systems:** SDKs in build files, HTTP clients and their base addresses,
+  webhooks received.
+- **Deployment:** deploy config that isn't protected, CI workflows, and the guide
+  that explains it. Link the guide to the right heading.
+- **Tests:** the test folder or file that covers the topic's main behaviour, and
+  fakes used instead of outside systems.
+
 ## Finding existing docs
 
 Search for and read, in this order: the root `README`, `docs/` (and `doc/`,
@@ -100,7 +126,9 @@ Search for and read, in this order: the root `README`, `docs/` (and `doc/`,
 product requirements or specs (`prd`, `spec`, `requirements` in file
 names), API specs, `CONTRIBUTING`, changelogs, notes folders, and comments
 at the top of key modules that explain intent. Record each doc you use in
-`doc_sources` in `wiki.yaml`.
+`doc_sources` in `wiki.yaml`. Specs, plans, decision records and deployment
+guides are also linked from the technical page of the topic they shaped, with a
+state (`wiki-format.md`, Specs and plans).
 
 Docs are for the *why* and *who*. If a doc describes behaviour, check the
 code: when they disagree, the page describes the code and lists the
@@ -111,13 +139,13 @@ contradiction.
 The default is **summary level**:
 
 - Group features by business capability into **areas** (Ordering, Kitchen,
-  Accounts, Payments). Aim for roughly **10–40 feature pages** in total.
+  Accounts, Payments). Aim for roughly **10–40 topics** in total.
 - One diagram per **main** flow, not per endpoint; a wireframe per **main**
   screen.
 - A large project whose natural list is far over 40 features: merge closely
-  related features into one page with sub-features, and group areas more
+  related features into one topic with sub-features, and group areas more
   broadly. Mention in the outline that the user can ask to split any of them.
-- A tiny project may have fewer than 10 pages; don't invent features.
+- A tiny project may have fewer than 10 topics; don't invent features.
 - Go exhaustive (every screen, every endpoint) only when the user asks.
 
 **Survey without reading everything:** use the directory tree, build files,

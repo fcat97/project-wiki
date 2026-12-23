@@ -1,41 +1,24 @@
 # <Service name> `svc.<service>`
 
-*Content last changed at commit `<short sha>` (committed <YYYY-MM-DD>). Checked against the commit on the [home page](<relative link to README.md>).*
+*Content last changed at commit `<short sha>` (committed <YYYY-MM-DD>). Checked against the commit on the [home page](<relative link to the wiki's README.md>).*
 
-<2–4 sentences: what this service is responsible for in business terms, who
-or what depends on it, and its most important limit.>
+<!-- Keep this page short: the detail is in technical.md. No class names, file
+     paths or settings. -->
+
+<2–4 sentences: what this service does in business terms, which products or
+features rely on it, and its most important limit.>
+
+*For engineers: [how it works](technical.md)*
 
 ## What it is responsible for `svc.<service>.responsibility`
 
 <The business capabilities it owns, as a short list. Say what it does NOT
 own when that's a common confusion.>
 
-## Features it takes part in `svc.<service>.features`
+## What people notice when it's down `svc.<service>.when-down`
 
-- [<Feature name>](<relative link>): <its role in that feature>
+<What stops working for users, and what keeps working.>
 
-## What it calls `svc.<service>.calls`
+## Features that rely on it `svc.<service>.features`
 
-<!-- optional: omit if empty -->
-
-| Calls | How | Why |
-|---|---|---|
-| <service or external system> | <sync request / event / queue / shared data> | <what it needs, in business terms> |
-
-## What calls it `svc.<service>.called-by`
-
-<!-- optional: omit if empty -->
-
-| Caller | How | Why |
-|---|---|---|
-| <service, app or external system> | <sync request / event / queue> | <what it asks for> |
-
-## External dependencies `svc.<service>.dependencies`
-
-<!-- optional: omit if empty -->
-
-- <Database, payment provider, email service, …>: <what it's used for>
-
-## Where it lives `svc.<service>.where`
-
-- `<folder or main class>`: <one sentence on its role>
+- [<Feature name>](<relative link to its README.md>): <its role in that feature>

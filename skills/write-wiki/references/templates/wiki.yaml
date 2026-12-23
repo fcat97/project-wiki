@@ -1,29 +1,41 @@
 # The wiki's feature map. Written and read by the write-wiki skill; safe for
 # people to read. Format rules: references/manifest.md.
-format: 1
+format: 2
+written: 1
 source:
   commit: <full 40-character SHA of the commit this wiki describes>
   date: <YYYY-MM-DD of that commit>
 wiki_dir: docs/wiki
+detail: full
 doc_sources:
   - <path of each existing doc used as a source, e.g. README.md>
+# One product: no `products` list, and folders are features/<feature>.
+products:
+  - {id: <product>, title: "<Product name>"}
 features:
   - id: <feature>
-    title: <Feature name>
-    area: <Area name>
-    page: features/<area>/<feature>.md
+    title: "<Feature name>"
+    product: <product, or common; omit for a single product>
+    area: "<Area name; optional>"
+    folder: products/<product>/<feature>
     code:
       - "<folder glob this feature covers, e.g. app/src/checkout/**>"
     services: [<svc.service ids involved; omit for single-service projects>]
+    docs: [<specs, plans and guides this topic links>]
     sections:
       - {id: <feature>.journey, heading: "User journey"}
-      - {id: <feature>.<sub-slug>, heading: "<Sub-feature name>", elaborated: false}
+      - {id: <feature>.tech, heading: "<Feature name>, for engineers", file: technical.md}
+      - {id: <feature>.parts, heading: "The parts, and where each runs", file: technical.md}
 services:
   - id: svc.<service>
-    title: <Service name>
-    page: services/<service>.md
+    title: "<Service name>"
+    product: <product or common>
+    folder: products/<product or common>/<service>-service
     code:
       - "<services/name/**>"
+    docs: [<its README or deployment guide>]
     sections:
       - {id: svc.<service>.responsibility, heading: "What it is responsible for"}
 retired_ids: []
+by_hand_pages: []
+todo: []

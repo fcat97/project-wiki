@@ -5,6 +5,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+## 0.3.0 · 2026-12-23
+
+- **One folder per feature.** `README.md` explains it to the business team, and
+  `technical.md` shows engineers how it works: diagrams, connections, environment
+  variables, secrets required, and links to tests, deployment guides, specs and plans.
+- **Grouped by product.** The home page says which product does what. Features that
+  several products share go in `common`. Single-product projects have no extra level.
+- **Specs, plans and guides are linked with a state**, such as Current or Partly
+  outdated, checked against the code.
+- **New phrases:** "add developer docs" and "continue the wiki". The outline also
+  offers "READMEs only", to spend less.
+- **Older wikis are moved** to the new layout after you approve. IDs, wording and team
+  notes are kept, and links in `progress.md` are corrected.
+- **Protected files stay closed.** Ignored and encrypted config files are never opened.
+- **Fixed:** updates could mistake the skill's own text for your edits, and could forget
+  your edits after one update, then overwrite them without telling you.
+- Tried by Claude Code agents on throwaway copies of two real projects: moving and
+  extending a 32-page wiki, and a first build with an update. Codex and Gemini were not
+  tested with this version.
+
 ## 0.2.0 · 2026-12-21
 
 - **New `track-progress` skill.** It keeps `docs/wiki/progress.md`: one tree

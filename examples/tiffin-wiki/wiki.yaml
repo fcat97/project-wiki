@@ -1,104 +1,162 @@
 # The wiki's feature map. Written and read by the write-wiki skill; safe for
 # people to read.
-format: 1
+format: 2
+written: 4
 source:
   commit: 3f9c2d17b8e4a6051c2e9f7d0a8b6c4e2f1d3a5b
   date: 2026-12-10
 wiki_dir: docs/wiki
-doc_sources:
-  - README.md
-  - docs/prd-ordering.md
-  - docs/prd-tracking.md
+detail: full
+doc_sources: [README.md, docs/prd-ordering.md, docs/prd-tracking.md]
+products:
+  - {id: ordering-app, title: "Ordering app"}
+  - {id: kitchen, title: "Kitchen"}
 features:
   - id: place-order
-    title: Place an order
-    area: Ordering
-    page: features/ordering/place-order.md
+    title: "Place an order"
+    product: ordering-app
+    folder: products/ordering-app/place-order
     code:
       - "app/src/main/java/com/tiffin/ordering/**"
       - "services/order/src/main/kotlin/ordering/**"
       - "services/kitchen/src/main/kotlin/queue/**"
     services: [svc.order, svc.kitchen]
+    docs: [docs/prd-ordering.md]
     sections:
       - {id: place-order.journey, heading: "User journey"}
       - {id: place-order.screens, heading: "Screens"}
       - {id: place-order.screens.menu, heading: "Menu"}
-      - {id: place-order.flow, heading: "How a request flows"}
       - {id: place-order.saved-favourites, heading: "Saved favourites"}
       - {id: place-order.rules, heading: "Rules and edge cases"}
       - {id: place-order.rules.slot-capacity, heading: "How many orders can one slot take?"}
       - {id: place-order.rules.cancellation, heading: "Can someone cancel?"}
       - {id: place-order.related, heading: "Related"}
-      - {id: place-order.where, heading: "Where it lives"}
-      - {id: place-order.sources, heading: "Sources"}
-      - {id: place-order.open-questions, heading: "Open questions and contradictions"}
+      - {id: place-order.open-questions, heading: "Open questions"}
       - {id: place-order.team-notes, heading: "Team notes"}
+      - {id: place-order.tech, heading: "Place an order, for engineers", file: technical.md}
+      - {id: place-order.where, heading: "Where to start", file: technical.md}
+      - {id: place-order.parts, heading: "The parts, and where each runs", file: technical.md}
+      - {id: place-order.flow, heading: "How it works, step by step", file: technical.md}
+      - {id: place-order.connections, heading: "What it connects to", file: technical.md}
+      - {id: place-order.settings, heading: "Settings and secrets", file: technical.md}
+      - {id: place-order.tests, heading: "Run and test", file: technical.md}
+      - {id: place-order.deploy, heading: "Deploy", file: technical.md}
+      - {id: place-order.decisions, heading: "Decisions", file: technical.md}
+      - {id: place-order.specs, heading: "Specs and plans", file: technical.md}
+      - {id: place-order.tech-questions, heading: "Open questions for engineers", file: technical.md}
   - id: order-tracking
-    title: Track an order
-    area: Ordering
-    page: features/ordering/order-tracking.md
+    title: "Track an order"
+    product: ordering-app
+    folder: products/ordering-app/order-tracking
     code:
       - "app/src/main/java/com/tiffin/tracking/**"
       - "app/src/main/AndroidManifest.xml"
       - "services/order/src/main/kotlin/tracking/**"
       - "services/kitchen/src/main/kotlin/queue/DelayEstimator.kt"
     services: [svc.order, svc.kitchen]
+    docs: [docs/prd-tracking.md]
     sections:
       - {id: order-tracking.journey, heading: "User journey"}
       - {id: order-tracking.screens, heading: "Screens"}
       - {id: order-tracking.screens.order-status, heading: "Order status"}
-      - {id: order-tracking.flow, heading: "How a request flows"}
-      - {id: order-tracking.delay-alerts, heading: "Delay alerts", elaborated: true, moved_to: features/ordering/order-tracking/delay-alerts.md}
-      - {id: order-tracking.delay-alerts.journey, heading: "User journey", page: features/ordering/order-tracking/delay-alerts.md}
-      - {id: order-tracking.delay-alerts.estimate, heading: "How the estimate is worked out", page: features/ordering/order-tracking/delay-alerts.md}
-      - {id: order-tracking.delay-alerts.rules, heading: "Rules and edge cases", page: features/ordering/order-tracking/delay-alerts.md}
-      - {id: order-tracking.delay-alerts.rules.limit, heading: "Why at most two alerts?", page: features/ordering/order-tracking/delay-alerts.md}
-      - {id: order-tracking.delay-alerts.rules.catch-up, heading: "What if the kitchen catches up?", page: features/ordering/order-tracking/delay-alerts.md}
-      - {id: order-tracking.delay-alerts.sources, heading: "Sources", page: features/ordering/order-tracking/delay-alerts.md}
+      - {id: order-tracking.delay-alerts, heading: "Delay alerts", elaborated: true, moved_to: delay-alerts.md}
       - {id: order-tracking.related, heading: "Related"}
-      - {id: order-tracking.where, heading: "Where it lives"}
-      - {id: order-tracking.sources, heading: "Sources"}
+      - {id: order-tracking.tech, heading: "Track an order, for engineers", file: technical.md}
+      - {id: order-tracking.where, heading: "Where to start", file: technical.md}
+      - {id: order-tracking.parts, heading: "The parts, and where each runs", file: technical.md}
+      - {id: order-tracking.flow, heading: "How it works, step by step", file: technical.md}
+      - {id: order-tracking.connections, heading: "What it connects to", file: technical.md}
+      - {id: order-tracking.settings, heading: "Settings and secrets", file: technical.md}
+      - {id: order-tracking.tests, heading: "Run and test", file: technical.md}
+      - {id: order-tracking.deploy, heading: "Deploy", file: technical.md}
+      - {id: order-tracking.decisions, heading: "Decisions", file: technical.md}
+      - {id: order-tracking.specs, heading: "Specs and plans", file: technical.md}
+      - {id: order-tracking.delay-alerts.journey, heading: "User journey", file: delay-alerts.md}
+      - {id: order-tracking.delay-alerts.estimate, heading: "How the estimate is worked out", file: delay-alerts.md}
+      - {id: order-tracking.delay-alerts.rules, heading: "Rules and edge cases", file: delay-alerts.md}
+      - {id: order-tracking.delay-alerts.rules.limit, heading: "Why at most two alerts?", file: delay-alerts.md}
+      - {id: order-tracking.delay-alerts.rules.catch-up, heading: "What if the kitchen catches up?", file: delay-alerts.md}
   - id: daily-menu
-    title: Publish the daily menu
-    area: Kitchen
-    page: features/kitchen/daily-menu.md
+    title: "Publish the daily menu"
+    product: kitchen
+    folder: products/kitchen/daily-menu
     code:
       - "services/kitchen/src/main/kotlin/menu/**"
       - "services/kitchen/src/main/resources/schedule.conf"
-    services: [svc.kitchen, svc.order]
+    services: [svc.order, svc.kitchen]
+    docs: []
     sections:
       - {id: daily-menu.journey, heading: "User journey"}
-      - {id: daily-menu.flow, heading: "How a request flows"}
       - {id: daily-menu.rules, heading: "Rules and edge cases"}
       - {id: daily-menu.rules.changes, heading: "Can the chef change the menu after it's published?"}
       - {id: daily-menu.rules.holidays, heading: "What about bank holidays?"}
       - {id: daily-menu.related, heading: "Related"}
-      - {id: daily-menu.where, heading: "Where it lives"}
-      - {id: daily-menu.sources, heading: "Sources"}
+      - {id: daily-menu.tech, heading: "Publish the daily menu, for engineers", file: technical.md}
+      - {id: daily-menu.where, heading: "Where to start", file: technical.md}
+      - {id: daily-menu.parts, heading: "The parts, and where each runs", file: technical.md}
+      - {id: daily-menu.flow, heading: "How it works, step by step", file: technical.md}
+      - {id: daily-menu.connections, heading: "What it connects to", file: technical.md}
+      - {id: daily-menu.settings, heading: "Settings and secrets", file: technical.md}
+      - {id: daily-menu.tests, heading: "Run and test", file: technical.md}
+      - {id: daily-menu.deploy, heading: "Deploy", file: technical.md}
+  - id: system-overview
+    title: "System overview"
+    product: common
+    folder: products/common/system-overview
+    code:
+      - "settings.gradle.kts"
+      - "docker-compose.yml"
+      - "shared/**"
+    services: [svc.order, svc.kitchen]
+    docs: [README.md, app/RELEASING.md]
+    sections:
+      - {id: system-overview.reliance, heading: "Who relies on what"}
+      - {id: system-overview.tech, heading: "System overview, for engineers", file: technical.md}
+      - {id: system-overview.where, heading: "Where to start", file: technical.md}
+      - {id: system-overview.parts, heading: "The parts, and where each runs", file: technical.md}
+      - {id: system-overview.modules, heading: "Modules", file: technical.md}
+      - {id: system-overview.tests, heading: "Run and test", file: technical.md}
+      - {id: system-overview.deploy, heading: "Deploy", file: technical.md}
 services:
   - id: svc.order
-    title: Order service
-    page: services/order.md
+    title: "Order service"
+    product: common
+    folder: products/common/order-service
     code:
       - "services/order/**"
+    docs: [services/order/README.md]
     sections:
       - {id: svc.order.responsibility, heading: "What it is responsible for"}
-      - {id: svc.order.features, heading: "Features it takes part in"}
-      - {id: svc.order.calls, heading: "What it calls"}
-      - {id: svc.order.called-by, heading: "What calls it"}
-      - {id: svc.order.dependencies, heading: "External dependencies"}
-      - {id: svc.order.where, heading: "Where it lives"}
+      - {id: svc.order.when-down, heading: "What people notice when it's down"}
+      - {id: svc.order.features, heading: "Features that rely on it"}
+      - {id: svc.order.tech, heading: "Order service, for engineers", file: technical.md}
+      - {id: svc.order.where, heading: "Where to start", file: technical.md}
+      - {id: svc.order.parts, heading: "The parts, and where each runs", file: technical.md}
+      - {id: svc.order.flow, heading: "How it works, step by step", file: technical.md}
+      - {id: svc.order.connections, heading: "What it connects to", file: technical.md}
+      - {id: svc.order.settings, heading: "Settings and secrets", file: technical.md}
+      - {id: svc.order.tests, heading: "Run and test", file: technical.md}
+      - {id: svc.order.deploy, heading: "Deploy", file: technical.md}
   - id: svc.kitchen
-    title: Kitchen service
-    page: services/kitchen.md
+    title: "Kitchen service"
+    product: common
+    folder: products/common/kitchen-service
     code:
       - "services/kitchen/**"
+    docs: [services/kitchen/README.md]
     sections:
       - {id: svc.kitchen.responsibility, heading: "What it is responsible for"}
-      - {id: svc.kitchen.features, heading: "Features it takes part in"}
-      - {id: svc.kitchen.calls, heading: "What it calls"}
-      - {id: svc.kitchen.called-by, heading: "What calls it"}
-      - {id: svc.kitchen.where, heading: "Where it lives"}
+      - {id: svc.kitchen.when-down, heading: "What people notice when it's down"}
+      - {id: svc.kitchen.features, heading: "Features that rely on it"}
+      - {id: svc.kitchen.tech, heading: "Kitchen service, for engineers", file: technical.md}
+      - {id: svc.kitchen.where, heading: "Where to start", file: technical.md}
+      - {id: svc.kitchen.parts, heading: "The parts, and where each runs", file: technical.md}
+      - {id: svc.kitchen.connections, heading: "What it connects to", file: technical.md}
+      - {id: svc.kitchen.settings, heading: "Settings and secrets", file: technical.md}
+      - {id: svc.kitchen.tests, heading: "Run and test", file: technical.md}
+      - {id: svc.kitchen.deploy, heading: "Deploy", file: technical.md}
 retired_ids:
   - place-order.group-orders
   - place-order.group-orders.journey
+by_hand_pages: []
+todo: []

@@ -5,26 +5,25 @@
 
 ## Next up
 
-- 🟡 Delay alerts: push a notice when an order runs late → [wiki](features/ordering/order-tracking/delay-alerts.md)
-- 👤 Ask the kitchen team to approve the 10:30 menu cut-off → [rules](features/kitchen/daily-menu.md)
+- 👤 Ask the kitchen team to approve the 10:30 menu cut-off → [rules](products/kitchen/daily-menu/README.md)
 - 📝 Next proposed: Weekly menu planning
 
 ## Tree
 
 - **Project**
-  - 💡 2026-11-02 — orders are tied to delivery slots, not to a delivery address · why: offices receive lunch at fixed times, so slots are what the kitchen plans around · [wiki](features/ordering/place-order.md)
+  - 💡 2026-11-02 — orders are tied to pickup slots, not to a person's desk · why: the kitchen cooks for fixed times, so slots are what it plans around · [wiki](products/ordering-app/place-order/README.md)
 - **Ordering**
-  - 🟡 **Track an order** `order-tracking` — lets someone see where their lunch is without phoning the kitchen · [wiki](features/ordering/order-tracking.md)
+  - ✅ **Track an order** `order-tracking` — lets someone see where their lunch is without phoning the kitchen · [wiki](products/ordering-app/order-tracking/README.md)
     - ✅ Status timeline · Plan 2 Task 1
-    - 🟡 Delay alerts · Plan 2 Task 3
-      - ✅ Detect a late order from the slot's promised time
-      - 📝 Push the notice to the member's phone
-      - 💡 2026-12-10 — alert only after 10 minutes late, not at 1 minute · why: drivers are often a few minutes behind, and early alerts were noise in testing · chat 2026-12-10
-    - ⏳ Show the driver's name on the timeline · deferred minor, Plan 2 review
-  - ✅ **Place an order** `place-order` — lets a member order lunch for a delivery slot in under a minute · [wiki](features/ordering/place-order.md) (pinned)
-    - ⛔ Pay by card at checkout · dropped 2026-11-20: payment moved to monthly office invoices
+    - ✅ Delay alerts · Plan 2 Task 3
+      - ✅ Detect a late order from the slot's end time
+      - ✅ Push the notice to the member's phone
+      - 💡 2026-12-10 — alert only after 10 minutes late, not at 1 minute · why: the kitchen is often a few minutes behind, and early alerts were noise in testing · chat 2026-12-10
+    - ⏳ Show the counter number on the timeline · deferred minor, Plan 2 review
+  - ✅ **Place an order** `place-order` — lets a member order lunch for a pickup slot in under a minute · [wiki](products/ordering-app/place-order/README.md) (pinned)
+    - ⛔ Pay by card at checkout · dropped 2026-11-20: payment moved to payroll deduction
 - **Kitchen**
-  - ✅ **Publish the daily menu** `daily-menu` — tells members what's for lunch today and how many portions are left · [wiki](features/kitchen/daily-menu.md)
+  - ✅ **Publish the daily menu** `daily-menu` — tells members what's for lunch today and how many portions are left · [wiki](products/kitchen/daily-menu/README.md)
   - 👤 **Menu cut-off time** `menu-cut-off` — gives the kitchen a fixed time after which the day's menu can't change
     - 👤 Kitchen team approves 10:30 as the cut-off
   - 📝 **Weekly menu planning** `weekly-menu` — lets the kitchen plan a whole week's menus on Monday instead of every morning

@@ -2,6 +2,11 @@
 
 Use when a wiki exists and the user asks to bring it up to date ("update the
 wiki"), or to update one feature ("update the wiki for checkout").
+**`format: 1` in `wiki.yaml`?** Do the migration first
+(`workflow-migrate.md`), then come back.
+**`todo` not empty?** The build never finished: offer to continue it (build
+workflow, step 1.7).
+
 Read first: `wiki-format.md`, `manifest.md`, `writing-standard.md`,
 `diagrams-and-wireframes.md`, and the templates. Read `project-kinds.md` if
 new features may need surveying.
@@ -11,12 +16,9 @@ Below, `WIKI` is the wiki folder (`wiki_dir` in `wiki.yaml`) and `C` is
 
 ## 1. Check the repository
 
-1. Not a git repository, or no commits → stop and explain.
-2. **The wiki folder must be committed.** Run `git status --porcelain -- WIKI`.
-   If anything is listed, stop: ask the user to commit or discard their
-   changes to the wiki first. The update tells hand edits apart from the
-   skill's own writing by using git history, which only works on committed
-   files.
+1. Not a git repository, or no commits → stop and explain. Then do the three checks
+   in `before-writing.md`; exclude the protected files from every command below.
+2. The wiki folder must be committed (`before-writing.md`, check 2).
 3. Uncommitted changes outside the wiki → warn that the update describes the
    last commit only, and continue if the user is happy with that.
    **Read the committed version only.** For every path `git status
@@ -51,39 +53,47 @@ Below, `WIKI` is the wiki folder (`wiki_dir` in `wiki.yaml`) and `C` is
      its new folder's glob) to the same feature. Never replace a glob with a
      single file; that shrinks what the feature covers.
    - **A renamed doc** in `doc_sources`: update the entry and every link to it.
-   - On the pages, update the moved paths named in "Where it lives" and
+   - On the pages, update the moved paths named in "Where to start", "The parts" and
      "Sources" too. They're plain text, so no link check will catch them.
 3. **Map each changed path to features and services** using the `code`
    globs in `wiki.yaml`. A doc listed in `doc_sources` that changed marks
    every feature citing it.
 4. **Unmatched paths:** decide whether each one is part of an existing
-   feature (add its folder to that feature's `code`), the start of a new
-   feature, or irrelevant to the product (tests, build config, formatting,
-   dependency bumps). New features need the user's approval (step 4).
-5. **Deleted code:** if all the code a feature covers is gone, propose
-   removing its page.
-6. For "update the wiki for <feature>": skip the mapping and treat that one
+   topic (add its folder to that topic's `code`), the start of a new
+   one, a new spec, plan or guide (add it to the topic it shaped), or irrelevant
+   (tests, formatting, dependency bumps). New topics need the user's approval
+   (step 4).
+5. **What technical pages describe goes stale quietly.** Also check (skip this, and
+   never create a `technical.md`, when `detail` is `readmes-only`):
+   - **Settings:** search the diff of each changed topic for added, removed or
+     changed setting reads and defaults, and fix the full row. Then check the
+     READMEs for a limit that repeats the old default.
+   - **Build and deploy config:** new, removed or re-wired modules and programs
+     change the system overview and `.parts` diagrams.
+   - **Specs, plans and guides** marked *Current*: if the code they describe
+     changed, compare again or mark them *Not checked*.
+   - **Links to tests, specs and files** must still resolve at `HEAD`.
+6. **Deleted code:** if all the code that only this topic uses is gone (ignore paths
+   it shares with others), propose removing it.
+7. For "update the wiki for <feature>": skip the mapping and treat that one
    feature as changed, comparing its pages with its current code. Because
    the rest of the wiki was not checked, **don't move `source.commit` or the
    home stamp** in step 5; only that feature's page stamps move to `HEAD`.
 
-## 3. Find hand edits
+## 3. Protect hand edits
 
-1. `W = git log -1 --format=%H -G'^[[:space:]]+commit:' -- WIKI/wiki.yaml` is the last
-   commit where the wiki was written by this skill.
-2. `git diff W..HEAD -- WIKI ':(exclude)WIKI/wiki.yaml' ':(exclude)WIKI/progress.md'`
-   shows what people changed by hand since then. `progress.md` is kept by
-   track-progress: it is not a wiki page, so never edit it, delete it, list it in
-   `wiki.yaml`, or treat its changes as hand edits. If it exists and the home
-   page doesn't link to it yet, add this line under "Glossary and history" (or
-   at the end of the home page if that section is missing) and mention it in
-   your report:
+1. Take the edited sections found by `before-writing.md`, check 3, plus those already
+   flagged `by_hand`.
+2. `progress.md` is kept by track-progress. It is not a wiki page: never edit it
+   (except for link targets when a page moves), delete it, list it in `wiki.yaml`, or
+   treat its changes as hand edits. If it exists and the home page doesn't link to
+   it yet, add this line under "Glossary, history and progress" (or at the end of
+   the home page) and mention it in your report:
    `- [Progress](progress.md): where each feature stands, what's next, and why`
-3. For each affected page, note which sections have hand edits. Then apply
-   these rules:
+3. For each affected page, apply these rules to the edited sections:
    - **The code behind the section changed: code wins.** Rewrite the section
-     to match the code, and quote the old hand-written text in your report so
-     nothing is lost silently. "The code behind the section" means code whose
+     to match the code, quote the old hand-written text in your report so
+     nothing is lost silently, and remove the `by_hand` flag. "The code behind the section" means code whose
      change affects what that section says. A change elsewhere in the same
      feature doesn't count. If you're unsure, keep the hand edit and flag it
      in the report instead of overwriting it.
@@ -91,21 +101,23 @@ Below, `WIKI` is the wiki folder (`wiki_dir` in `wiki.yaml`) and `C` is
    - **A removed `*(unconfirmed)*` tag** is a confirmation. Keep it removed
      unless the code behind that statement changed; if it did, re-check the
      statement and mention it in the report.
-   - **"Team notes"**: never edit, in any case (the one exception is adding
-     the section's ID to its heading line, step 5.3).
+   - **"Team notes"**: never edit, in any case (the exceptions are the
+     section's ID on its heading line, step 5.3, and the target of a link to a
+     wiki page that moved).
 
 ## 4. Show the update plan and wait
 
 Show the user, and write nothing yet:
 
 ```
-Wiki describes <short C> → updating to <short HEAD> (<N> commits)
+Wiki describes <short C> → updating to <short HEAD> (<N> code commits)
 
 Update:  place-order        menu items can now carry allergy labels
          order-tracking     paths moved to app/tracking/ (no content change)
 Add:     loyalty-points     NEW feature: staff earn points per order
 Remove:  gift-cards         its code was deleted in <short sha>
 Hand edits overwritten (code changed): place-order.rules.cancellation
+Hand edits kept: daily-menu.rules.holidays, order-tracking (opening text), home page
 No change needed: 14 other pages
 ```
 
@@ -118,10 +130,11 @@ there.
 
 1. **Edit only the affected sections of affected pages**, in place, following
    the format, writing standard and code policy. Don't regenerate whole
-   pages. New features: write their pages as in the build workflow.
+   pages. A behaviour change usually touches both the README and the technical
+   page: check both. New topics: write their pages as in the build workflow.
 2. **Elaborated sections** (`elaborated: true` in `wiki.yaml`) keep their level
    of detail when rewritten.
-3. **ID maintenance pass.** Run this on **every** feature and service page,
+3. **ID maintenance pass.** Run this on **every** topic page,
    including pages with no code change, and edit only heading lines and
    `wiki.yaml`. It is the one exception to keeping hand edits byte-for-byte:
    - existing sections keep their IDs, even if you rename the heading (update
@@ -130,16 +143,23 @@ there.
    - a heading a person added without an ID gets one now;
    - an ID label a person deleted is restored from `wiki.yaml` (match by
      heading text, or by position if the text changed too);
-   - a "Team notes" heading without an ID gets `` `<page id>.team-notes` ``
-     appended; headings *inside* Team notes get no IDs and no `wiki.yaml`
+   - a "Team notes" heading without an ID gets `` `<topic>.team-notes` ``
+     appended (`` `<topic>.tech-notes` `` on a technical page); headings *inside* Team notes get no IDs and no `wiki.yaml`
      entries;
    - removed sections, and every ID of a removed feature, move to
      `retired_ids`.
-4. Removed features: delete their page and wireframes, and remove them from
-   the home map and from related links on other pages.
-5. Update the home page maps if features or services were added or removed.
-6. Set `source.commit` and `source.date` in `wiki.yaml` to `HEAD` (not for a
-   single-feature update; see step 2.6). Update the
+4. Removed topics: **if the folder holds Team notes or hand edits, quote them in the
+   update plan**, and delete them only if the user approves that; quote them again in
+   the report. Then delete the folder and its wireframes, and remove them from
+   the home map and from links on other pages. A feature that moved to another
+   product keeps its IDs: move its folder and fix the links to it, as in
+   `workflow-migrate.md`, step 4, including those in `progress.md`.
+5. Update the home page if topics or products were added or removed. When a
+   single-product project gains a second product, propose the new grouping in the
+   update plan (`features/<topic>/` becomes `products/<product>/<topic>/`).
+6. **Raise `written` by 1**, in every run that writes, including a single-feature
+   update. Set `source.commit` and `source.date` in `wiki.yaml` to `HEAD` (not for a
+   single-feature update; see step 2.7). Update the
    stamp line on every page whose content you changed (commit and that
    commit's date), and the home page stamp. Leave untouched pages' stamps
    alone.
@@ -154,10 +174,12 @@ Run the build workflow's self-check on every page you touched, plus:
 - [ ] Hand edits in sections whose code didn't change are byte-for-byte
       unchanged, apart from heading-line ID fixes from the ID maintenance pass.
 - [ ] Team notes are byte-for-byte unchanged, apart from the ID on their
-      heading line.
+      heading line and the targets of links to moved pages.
 - [ ] No existing ID changed; no retired ID reused; `wiki.yaml` matches the
       pages exactly.
 - [ ] Code paths in `wiki.yaml` point at files that exist at `HEAD`.
+- [ ] `written` went up by exactly 1, and every hand edit found is flagged
+      `by_hand` or quoted in the report.
 
 ## Report
 
@@ -165,7 +187,8 @@ Tell the user:
 
 - the commit range covered, and the pages updated, added and removed;
 - **every hand edit you overwrote**, quoting the old text and saying what
-  changed in the code;
+  changed in the code, and how many you kept;
 - confirmations you re-checked because the code changed;
+- settings added, removed or changed, and specs or guides now outdated;
 - new *unconfirmed* statements and contradictions;
 - a suggested commit message: `docs(wiki): update wiki to <short sha>`.
