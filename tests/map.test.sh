@@ -41,6 +41,7 @@ expect('itself', broken(PO, PO.replace('svc.order', 'place-order')), ['place-ord
 expect('services', broken('services: [svc.order, svc.kitchen]', 'services: [svc.kitchen]'), ['place-order: svc.order missing from services'])
 expect('unreadable', broken(PO, '- svc.order'), ['place-order: unreadable connection: - svc.order'])
 expect('punctuation in why', broken('place and cancel orders', "orders, slots: the day's {full} list"), [])
+expect('punctuation in why is read whole', mod.pairs('- {to: a, why: "orders, slots: the day\'s {full} list", if_down: "x"}'), {'to': 'a', 'why': "orders, slots: the day's {full} list", 'if_down': 'x'})
 expect('other repositories', broken(PO, PO + '\n      - {to: other/menu, how: data, why: "x"}\n      - {to: "project:helper", how: data, why: "y"}'), [])
 expect('no project id', broken('project: {id: tiffin, title: "Tiffin"}\n', ''), ['no project id'])
 def older(t):
@@ -60,6 +61,12 @@ check('connections.md is short', [f'{c.count(chr(10))} lines'] if c.count('\n') 
 check('every how word is explained', [w for w in HOW if f'`{w}`' not in c])
 check('workflows use connections.md', [f for f in ('manifest', 'before-writing', 'workflow-build', 'workflow-update', 'wiki-format') if 'connections.md' not in read(f'{R}/{f}.md')])
 check('template has the keys', [k for k in ('project:', 'externals:', 'connections:') if k not in read(f'{R}/templates/wiki.yaml')])
+build, update = read(f'{R}/workflow-build.md'), read(f'{R}/workflow-update.md')
+def lacks(text, *parts): return [p for p in parts if p not in ' '.join(text.split())]
+check('subagents get the connection rules', lacks(build, '`writing-standard.md`, `connections.md` and `diagrams-and-wireframes.md`'))
+check('an interrupted build keeps what was approved', lacks(build, 'its `todo` entry also holds its approved `connections`') + lacks(read(f'{R}/manifest.md'), '`{id, title, product, area, folder, code, docs, connections, not_connected}`'))
+check('a single-feature update adds connections for that feature only', lacks(update, 'In a single-feature update, offer this for that feature only'))
+check('a recorded release is not a code change', lacks(c, 'other than `docs/deployments.yaml`') + (['workflow-build.md, twice'] if build.count('`docs/deployments.yaml`') < 2 else []))
 check('skill knows the phrase', [] if 'add connections' in read('skills/write-wiki/SKILL.md').split('---')[1] else ['add connections'])
 
 # --- deployments ---
@@ -105,6 +112,11 @@ record_deployment order "Order service" "svc.order" production 1.2
            [('order', 'staging', '1.1', head), ('app', 'production', '3', head), ('order', 'production', '1.2', head)])
     r = run(shell[0] + """record_deployment order 'a "quoted" title' svc.order production 9""")
     expect('shell example refuses quotes', (r.returncode != 0, read(f'{d}/docs/deployments.yaml') == out), (True, True))
+    r = run(shell[0] + 'f=release.zip; sha=mine; record_deployment order "Order service" svc.order production 1.3; echo "$f $sha"')
+    expect("shell example keeps the caller's variables", r.stdout.strip(), 'release.zip mine')
+    out = read(f'{d}/docs/deployments.yaml')
+    r = run(shell[0] + 'record_deployment order "Order service" svc.order "production eu" 9; a=$?; record_deployment "my app" App project production 9; echo "$a $?"')
+    expect('shell example refuses spaces in unit and environment', (r.stdout.strip(), read(f'{d}/docs/deployments.yaml') == out), ('1 1', True))
 check('skill knows the deployment phrase', [] if 'record the deployment' in read('skills/write-wiki/SKILL.md').split('---')[1] else ['record the deployment'])
 check('deployments file never makes a wiki stale', [f for f, n in ((f'{R}/workflow-update.md', 2), (f'{R}/templates/home.md', 1), (f'{R}/wiki-format.md', 1), (f'{E}/README.md', 1))
       if read(f).count("':(exclude)docs/deployments.yaml'") < n])

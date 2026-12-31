@@ -15,7 +15,7 @@ deployments:                      # one entry per unit and environment
   - unit: order-service           # a slug; never changes
     title: "Order service"
     covers: [svc.order]
-    environment: production
+    environment: production       # one word, such as production or staging
     version: "2.4.1"
     commit: <full 40-char SHA that was deployed>
     date: 2026-12-30
@@ -36,11 +36,12 @@ Copy this into the script, and call it only after the deploy succeeded. Then com
 ```sh
 # record_deployment <unit> <title> <covers> <environment> <version> [<url>]
 # Run from the repository root, only after the deploy succeeded.
-record_deployment() {
-  [ $# -ge 5 ] || { echo "record_deployment: needs 5 arguments" >&2; return 1; }
-  case "$*" in *[\"\\]*) echo "record_deployment: no quotes or backslashes" >&2; return 1;; esac
+record_deployment() (
+  [ $# -ge 5 ] || { echo "record_deployment: needs 5 arguments" >&2; exit 1; }
+  case "$*" in *[\"\\]*) echo "record_deployment: no quotes or backslashes" >&2; exit 1;; esac
+  case "$1$4" in *[[:space:]]*) echo "record_deployment: no spaces in unit or environment" >&2; exit 1;; esac
   f=docs/deployments.yaml
-  sha=$(git rev-parse HEAD) || return 1
+  sha=$(git rev-parse HEAD) || exit 1
   mkdir -p docs
   [ -f "$f" ] || printf 'format: 1\ndeployments:\n' > "$f"
   awk -v u="$1" -v e="$4" '
@@ -48,12 +49,12 @@ record_deployment() {
     /^  - unit: / { flush(); unit = $3; env = ""; block = $0 "\n"; next }
     block != "" && /^    / { if ($1 == "environment:") env = $2; block = block $0 "\n"; next }
     { flush(); print }
-    END { flush() }' "$f" > "$f.new" || return 1
+    END { flush() }' "$f" > "$f.new" || exit 1
   printf '  - unit: %s\n    title: "%s"\n    covers: [%s]\n    environment: %s\n    version: "%s"\n    commit: %s\n    date: %s\n' \
     "$1" "$2" "$3" "$4" "$5" "$sha" "$(date +%F)" >> "$f.new"
   [ -z "${6:-}" ] || printf '    url: %s\n' "$6" >> "$f.new"
   mv "$f.new" "$f"
-}
+)
 ```
 
 ## Record the deployment

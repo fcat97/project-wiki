@@ -30,7 +30,7 @@ Follow these steps in order.
    offer to continue. Do the checks in `before-writing.md`, then go to step 4 and
    write only what is in `todo`. Read every file with
    `git show <source.commit>:<path>` and stamp that commit. If anything outside
-   the wiki changed since that commit, offer an update when the build is finished.
+   the wiki, other than `docs/deployments.yaml`, changed since that commit, offer an update when the build is finished.
 
 ## 2. Survey
 
@@ -96,7 +96,9 @@ outline again if the changes were large.
 
 **First write `wiki.yaml`** with every approved topic under `todo`, and a last entry
 `{id: finish}` for the home page, glossary and changelog, so an interrupted build
-can continue. A rebuild starts from the old map instead: it carries over
+can continue. Fill in `project` and `externals` now too: the user has approved them. For each
+topic, its `todo` entry also holds its approved `connections`, and `not_connected` for any the
+user struck out of the outline. A rebuild starts from the old map instead: it carries over
 `retired_ids` and existing IDs, and raises the old `written`. Otherwise `written` starts at 1; raise it each time you resume. Move each topic
 out of `todo` as soon as its pages are done.
 
@@ -120,12 +122,11 @@ topic (batch small ones in threes); the same subagent writes both pages of a
 topic, so they can't disagree. Give each one: the approved outline with every
 folder (so links and IDs are consistent), its topic's entry and proposed ID, the
 code paths and documents it covers, the commit SHA, the protected-file list, the
-paths of the templates and of `wiki-format.md`, `writing-standard.md` and
-`diagrams-and-wireframes.md`, and the committed-version rule from step 1.
+paths of the templates and of `wiki-format.md`, `writing-standard.md`, `connections.md` and
+`diagrams-and-wireframes.md`, its approved connections, and the committed-version rule from step 1.
 Each subagent **writes its own pages and wireframe SVGs into the wiki folder**
-and returns only: its section list for `wiki.yaml` (IDs, headings and files), its
-topic's connections,
-the setting names it wrote full rows for, glossary terms, contradictions,
+and returns only: its section list for `wiki.yaml` (IDs, headings and files), any
+connection that differs from the approved ones and why, the setting names it wrote full rows for, glossary terms, contradictions,
 unconfirmed statements, and anything it couldn't document. Only you write
 `wiki.yaml`. Don't have page text or SVGs sent back to you; on a
 large project that fills your context. Without subagents, write the
@@ -145,13 +146,14 @@ Then, yourself:
    a README first uses it.
 4. Write `CHANGELOG.md` with one entry: date, short commit, "Wiki created."
 5. Finish `wiki.yaml`: full SHA, date, `wiki_dir`, `doc_sources`, `project`, `externals`, every
-   topic with its code paths, connections and section IDs, `retired_ids` (empty on a first build), `todo: []`.
+   topic with its code paths, approved connections and section IDs (put any change to the
+   connections in the report), `retired_ids` (empty on a first build), `todo: []`.
 
 **Adding technical pages later** ("add developer docs", "write technical docs for
 <feature>"):
 
 1. Do the checks in `before-writing.md`. If code other than protected
-   files changed since `source.commit`, suggest updating first. If the user declines,
+   files and `docs/deployments.yaml` changed since `source.commit`, suggest updating first. If the user declines,
    read files with `git show <source.commit>:<path>` and stamp that commit.
 2. List the topics that need one: no `technical.md`, or one without a `.parts`
    section (left by a move from the older layout). Include a missing system

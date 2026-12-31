@@ -99,8 +99,9 @@ The page diff in `before-writing.md`, check 3, leaves `wiki.yaml` out, so compar
 For "add connections":
 
 1. Do the checks in `before-writing.md`.
-2. If code changed since `source.commit`, run the update workflow instead. It adds missing
-   connections, and pages and connections must describe the same commit.
+2. If anything other than `docs/deployments.yaml` and the wiki changed since `source.commit`,
+   run the update workflow instead. It adds missing connections, and pages and connections
+   must describe the same commit.
 3. Work out the connections of every topic without a `connections` key, plus `project` and
    `externals`. The project ID defaults to the repository folder's name as a slug.
 4. Show the list in the form above, with the project ID, and **wait for approval**.

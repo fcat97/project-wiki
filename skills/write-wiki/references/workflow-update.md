@@ -129,7 +129,9 @@ No change needed: 14 other pages
 ```
 
 If any topic has no `connections` key, offer to add the missing ones in this update, and
-show them in the form `connections.md` gives.
+show them in the form `connections.md` gives. In a single-feature update, offer this for that
+feature only, and mention that "add connections" does the rest: the other topics still
+describe the older commit.
 
 **Write only after the user approves.** If code changed but none of it
 matters to the product (tests, build config), say so and offer to move only

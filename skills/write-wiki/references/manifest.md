@@ -120,9 +120,9 @@ Get the commit with `git rev-parse HEAD` and its date with
 ## Unfinished builds
 
 `todo` holds the approved topics whose pages aren't written yet, as
-`{id, title, product, area, folder, code, docs}`, and `{id: finish}` last. Write it right after approval, and
-move each entry to `features` or `services` when its pages are done. A
-finished wiki has `todo: []`.
+`{id, title, product, area, folder, code, docs, connections, not_connected}`, and `{id: finish}`
+last. Write it right after approval, with `project` and `externals` filled in, and move each
+entry to `features` or `services` when its pages are done. A finished wiki has `todo: []`.
 
 ## Retired IDs
 
