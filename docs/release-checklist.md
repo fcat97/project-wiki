@@ -41,11 +41,16 @@ wiki" have not been run.
 
 | # | Scenario | Claude Code | Codex | Gemini |
 |---|---|---|---|---|
-| M1 | First build: connections shown in the outline, then recorded | – | – | – |
-| M2 | "Add connections" on an existing wiki: list first, then written | – | – | – |
-| M3 | A deleted connection isn't proposed again; a reworded one is kept | – | – | – |
-| M4 | "Record the deployment" without a wiki writes only that file | – | – | – |
-| M5 | Updating an older wiki offers to add connections | – | – | – |
+| M1 | First build: connections shown in the outline, then recorded | ☑ | – | – |
+| M2 | "Add connections" on an existing wiki: list first, then written | ☑ | – | – |
+| M3 | A deleted connection isn't proposed again; a reworded one is kept | ☑ | – | – |
+| M4 | "Record the deployment" without a wiki writes only that file | ☑ | – | – |
+| M5 | Updating an older wiki offers to add connections | ☑ | – | – |
+
+Tested 2026-12-31 with Claude Code 2.1.358 (Sonnet), on a toy project with one web page folder
+and two services (6 topics). M2 and M5 used that wiki with its map keys removed; the agent could
+see the earlier keys in git history, so a wiki that never had them is still to be tried. No
+connection to another repository was tried.
 
 ## track-progress scenarios (0.2.0)
 
