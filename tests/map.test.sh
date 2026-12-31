@@ -1,0 +1,56 @@
+#!/bin/sh
+# Checks for the map keys: connections and deployments. Run: sh tests/map.test.sh
+cd "$(dirname "$0")/.." || exit 1
+exec python3 -I -B - <<'PY'
+import importlib.util, os, re, shutil, sys, tempfile
+E = 'examples/tiffin-wiki'; fails = 0
+def check(name, problems):
+    global fails
+    if problems: fails += 1; print(f'not ok - {name}'); [print('    ', p) for p in problems]
+    else: print(f'ok - {name}')
+def expect(name, got, want): check(name, [] if got == want else [f'got  {got}', f'want {want}'])
+def read(p): return open(p, encoding='utf-8').read()
+def write(p, t):
+    with open(p, 'w', encoding='utf-8') as f: f.write(t)
+
+if not os.path.exists('tests/check_map.py'): sys.exit('not ok - tests/check_map.py is missing')
+spec = importlib.util.spec_from_file_location('check_map', 'tests/check_map.py')
+mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+check_map, HOW = mod.check_map, mod.HOW
+
+def edited(edits, deployments=None):
+    """Problems in a copy of the example after edits: {file: function(text) -> text}."""
+    with tempfile.TemporaryDirectory() as d:
+        w = shutil.copytree(E, f'{d}/wiki')
+        for f, change in edits.items():
+            old = read(f'{w}/{f}'); new = change(old)
+            assert new != old, f'the edit changed nothing in {f}'
+            write(f'{w}/{f}', new)
+        return check_map(w, deployments)
+def broken(old, new): return edited({'wiki.yaml': lambda t: t.replace(old, new, 1)})
+
+# --- connections ---
+PO = '- {to: svc.order, how: request, why: "place and cancel orders", if_down: "nobody can order"}'
+expect('example is clean', check_map(E), [])
+expect('missing target', broken(PO, PO.replace('svc.order', 'svc.gone')), ['place-order: target not found: svc.gone'])
+expect('unknown how', broken('how: request', 'how: magic'), ['place-order: unknown how: magic'])
+expect('no why', broken(PO, '- {to: svc.order, how: request}'), ['place-order: no why for svc.order'])
+expect('long why', broken('place and cancel orders', 'a b c d e f g h i j k l'), ['place-order: why too long for svc.order'])
+expect('duplicate', broken(PO, PO + '\n      ' + PO), ['place-order: duplicate target: svc.order'])
+expect('itself', broken(PO, PO.replace('svc.order', 'place-order')), ['place-order: connects to itself'])
+expect('services', broken('services: [svc.order, svc.kitchen]', 'services: [svc.kitchen]'), ['place-order: svc.order missing from services'])
+expect('unreadable', broken(PO, '- svc.order'), ['place-order: unreadable connection: - svc.order'])
+expect('punctuation in why', broken('place and cancel orders', "orders, slots: the day's {full} list"), [])
+expect('other repositories', broken(PO, PO + '\n      - {to: other/menu, how: data, why: "x"}\n      - {to: "project:helper", how: data, why: "y"}'), [])
+expect('no project id', broken('project: {id: tiffin, title: "Tiffin"}\n', ''), ['no project id'])
+def older(t):
+    t = re.sub(r'^project: .*\n|^externals:\n(?:  - .*\n)+', '', t, flags=re.M)
+    return re.sub(r'^    connections:\n(?:      - .*\n)+', '', t, flags=re.M)
+expect('older wiki', edited({'wiki.yaml': older}), [])
+expect('nothing connected', edited({'wiki.yaml': lambda t: re.sub(r'(  - id: order-tracking\n(?:    .*\n)*?)    connections:\n(?:      - .*\n)+', r'\1    connections: []\n', t)}), [])
+expect('not on its pages', edited({'products/ordering-app/place-order/technical.md': lambda t: re.sub(r'^\| Payroll.*\n', '', t, flags=re.M)}), ['place-order: not on its pages: ext.payroll'])
+expect('service features list', edited({'products/common/order-service/README.md': lambda t: re.sub(r'^- \[Place an order\].*\n  .*\n', '', t, flags=re.M)}), ['svc.order: features list lacks place-order'])
+expect('system overview', broken('  - id: system-overview\n', '  - id: system-overview\n    connections: []\n'), ['system-overview: must not have connections'])
+
+print('# all passed' if not fails else f'# {fails} failed'); sys.exit(bool(fails))
+PY

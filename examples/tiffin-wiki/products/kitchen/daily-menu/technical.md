@@ -62,6 +62,7 @@ sequenceDiagram
 
 | Connects to | Direction | How | Why | If it's down |
 |---|---|---|---|---|
+| [Kitchen service](../../common/kitchen-service/technical.md) | runs in it | – | publishes the menu on time | no menu goes live |
 | Kitchen dashboard (external) | called by | request | plan menus, mark dishes sold out | today's plan still publishes |
 | [Order service](../../common/order-service/technical.md) | calls | events | slot sizes, sold-out dishes, the reminder | events wait |
 

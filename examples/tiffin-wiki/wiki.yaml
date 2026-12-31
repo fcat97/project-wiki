@@ -8,6 +8,11 @@ source:
 wiki_dir: docs/wiki
 detail: full
 doc_sources: [README.md, docs/prd-ordering.md, docs/prd-tracking.md]
+project: {id: tiffin, title: "Tiffin"}
+externals:
+  - {id: ext.kitchen-dashboard, title: "Kitchen dashboard"}
+  - {id: ext.payroll, title: "Payroll"}
+  - {id: ext.push-provider, title: "Push provider"}
 products:
   - {id: ordering-app, title: "Ordering app"}
   - {id: kitchen, title: "Kitchen"}
@@ -22,6 +27,11 @@ features:
       - "services/kitchen/src/main/kotlin/queue/**"
     services: [svc.order, svc.kitchen]
     docs: [docs/prd-ordering.md]
+    connections:
+      - {to: svc.order, how: request, why: "place and cancel orders", if_down: "nobody can order"}
+      - {to: svc.kitchen, how: request, why: "read today's menu", if_down: "nobody can start an order"}
+      - {to: daily-menu, how: data, why: "today's dishes and slot sizes"}
+      - {to: ext.payroll, how: file, why: "deduct the cost from salaries", if_down: "orders still work"}
     sections:
       - {id: place-order.journey, heading: "User journey"}
       - {id: place-order.screens, heading: "Screens"}
@@ -55,6 +65,10 @@ features:
       - "services/kitchen/src/main/kotlin/queue/DelayEstimator.kt"
     services: [svc.order, svc.kitchen]
     docs: [docs/prd-tracking.md]
+    connections:
+      - {to: svc.order, how: request, why: "read an order's status", if_down: "the app can't show it"}
+      - {to: place-order, how: data, why: "needs an order to follow"}
+      - {to: ext.push-provider, how: request, why: "notify the person", if_down: "the screen still updates"}
     sections:
       - {id: order-tracking.journey, heading: "User journey"}
       - {id: order-tracking.screens, heading: "Screens"}
@@ -85,6 +99,9 @@ features:
       - "services/kitchen/src/main/resources/schedule.conf"
     services: [svc.order, svc.kitchen]
     docs: []
+    connections:
+      - {to: svc.kitchen, how: runs-in, why: "publishes the menu on time", if_down: "no menu goes live"}
+      - {to: ext.kitchen-dashboard, how: request, why: "chefs plan menus there", if_down: "today's plan still publishes"}
     sections:
       - {id: daily-menu.journey, heading: "User journey"}
       - {id: daily-menu.rules, heading: "Rules and edge cases"}
@@ -125,6 +142,9 @@ services:
     code:
       - "services/order/**"
     docs: [services/order/README.md]
+    connections:
+      - {to: svc.kitchen, how: event, why: "statuses, delays, slot sizes and sold-out dishes", if_down: "orders are still accepted"}
+      - {to: ext.push-provider, how: request, why: "send notifications", if_down: "statuses still update on screen"}
     sections:
       - {id: svc.order.responsibility, heading: "What it is responsible for"}
       - {id: svc.order.when-down, heading: "What people notice when it's down"}
@@ -144,6 +164,9 @@ services:
     code:
       - "services/kitchen/**"
     docs: [services/kitchen/README.md]
+    connections:
+      - {to: svc.order, how: event, why: "new and cancelled orders", if_down: "events wait"}
+      - {to: ext.kitchen-dashboard, how: request, why: "chefs plan menus and mark orders", if_down: "chefs can't make changes"}
     sections:
       - {id: svc.kitchen.responsibility, heading: "What it is responsible for"}
       - {id: svc.kitchen.when-down, heading: "What people notice when it's down"}
