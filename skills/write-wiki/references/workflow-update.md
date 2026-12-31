@@ -8,7 +8,7 @@ wiki"), or to update one feature ("update the wiki for checkout").
 workflow, step 1.7).
 
 Read first: `wiki-format.md`, `manifest.md`, `writing-standard.md`,
-`diagrams-and-wireframes.md`, and the templates. Read `project-kinds.md` if
+`diagrams-and-wireframes.md`, `connections.md`, and the templates. Read `project-kinds.md` if
 new features may need surveying.
 
 Below, `WIKI` is the wiki folder (`wiki_dir` in `wiki.yaml`) and `C` is
@@ -35,7 +35,8 @@ Below, `WIKI` is the wiki folder (`wiki_dir` in `wiki.yaml`) and `C` is
 5. If `git diff --name-only C..HEAD -- . ':(exclude)WIKI'` lists nothing, no
    code has changed since the wiki was written: it is up to date. Say so and
    stop (unless the user asked to update a named feature; then continue with
-   that feature only). Don't offer to bump the stamps: the wiki is current.
+   that feature only). Don't offer to bump the stamps: the wiki is current. If some topics
+   have no `connections` key, mention that "add connections" fills them in.
 
 ## 2. Find what changed
 
@@ -73,12 +74,15 @@ Below, `WIKI` is the wiki folder (`wiki_dir` in `wiki.yaml`) and `C` is
    - **Specs, plans and guides** marked *Current*: if the code they describe
      changed, compare again or mark them *Not checked*.
    - **Links to tests, specs and files** must still resolve at `HEAD`.
+   - **Connections:** work out again what each changed topic relies on (`connections.md`). This
+     applies when `detail` is `readmes-only` too.
 6. **Deleted code:** if all the code that only this topic uses is gone (ignore paths
-   it shares with others), propose removing it.
+   it shares with others), propose removing it, and every connection to it in this wiki.
 7. For "update the wiki for <feature>": skip the mapping and treat that one
    feature as changed, comparing its pages with its current code. Because
    the rest of the wiki was not checked, **don't move `source.commit` or the
-   home stamp** in step 5; only that feature's page stamps move to `HEAD`.
+   home stamp** in step 5; only that feature's page stamps move to `HEAD`, and its
+   entry gets `checked: <full HEAD SHA>`.
 
 ## 3. Protect hand edits
 
@@ -118,8 +122,13 @@ Add:     loyalty-points     NEW feature: staff earn points per order
 Remove:  gift-cards         its code was deleted in <short sha>
 Hand edits overwritten (code changed): place-order.rules.cancellation
 Hand edits kept: daily-menu.rules.holidays, order-tracking (opening text), home page
+Connections: + place-order → svc.loyalty    request   earn points on each order
+             − place-order → svc.gift       its code was deleted
 No change needed: 14 other pages
 ```
+
+If any topic has no `connections` key, offer to add the missing ones in this update, and
+show them in the form `connections.md` gives.
 
 **Write only after the user approves.** If code changed but none of it
 matters to the product (tests, build config), say so and offer to move only
@@ -159,7 +168,7 @@ there.
    update plan (`features/<topic>/` becomes `products/<product>/<topic>/`).
 6. **Raise `written` by 1**, in every run that writes, including a single-feature
    update. Set `source.commit` and `source.date` in `wiki.yaml` to `HEAD` (not for a
-   single-feature update; see step 2.7). Update the
+   single-feature update; see step 2.7), and remove every `checked`. Update the
    stamp line on every page whose content you changed (commit and that
    commit's date), and the home page stamp. Leave untouched pages' stamps
    alone.
@@ -189,6 +198,9 @@ Tell the user:
 - **every hand edit you overwrote**, quoting the old text and saying what
   changed in the code, and how many you kept;
 - confirmations you re-checked because the code changed;
+- connections added and removed, guesses to confirm, and people's corrections you kept or
+  replaced;
+- after removing a topic: that other repositories may still point to it;
 - settings added, removed or changed, and specs or guides now outdated;
 - new *unconfirmed* statements and contradictions;
 - a suggested commit message: `docs(wiki): update wiki to <short sha>`.

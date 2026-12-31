@@ -44,7 +44,9 @@ edited any of it by hand, then continue.
    edit to a page's opening text goes on the topic's own entry; an edit to the
    home page, glossary or changelog goes in `by_hand_pages`. Give a new "Team notes"
    heading its ID and entry too.
-4. A page a person **deleted** isn't an edit: name it in the plan, and ask whether to
+4. The diff above leaves `wiki.yaml` out. Find people's corrections to connections as
+   `connections.md`, "People's corrections", describes.
+5. A page a person **deleted** isn't an edit: name it in the plan, and ask whether to
    restore or retire it.
 
 Edited text is now everything found here **plus** everything already flagged. Keep

@@ -2,7 +2,7 @@
 
 Use when no wiki exists, or when the user explicitly asks to rebuild one.
 Read first: `wiki-format.md`, `manifest.md`, `writing-standard.md`,
-`diagrams-and-wireframes.md`, `project-kinds.md`, and the templates.
+`diagrams-and-wireframes.md`, `project-kinds.md`, `connections.md`, and the templates.
 
 Follow these steps in order.
 
@@ -47,7 +47,9 @@ Follow `project-kinds.md`:
    common).
 6. Match the existing specs, plans, decision records and guides to topics. They
    carry the detail, so the pages can stay short.
-7. Size it at summary level (`project-kinds.md`, "Sizing the outline").
+7. Find what each topic relies on (`connections.md`), and the project's ID: the repository
+   folder's name as a slug, unless the user has another.
+8. Size it at summary level (`project-kinds.md`, "Sizing the outline").
 
 ## 3. Propose the outline and wait
 
@@ -70,6 +72,9 @@ SHARED (common)
 6 topics, 2 pages each: one for the business team, one for engineers
 Main screens with wireframes: Menu, Order status
 Specs, plans and guides found: 7, linked from the pages, not copied
+Project ID: tiffin
+Connections: 13, 1 of them a guess
+  <the list, in the form shown in connections.md>
 Rough effort: <see below>
 
 Reply "go", or tell me what to rename, move, merge, split or drop.
@@ -118,7 +123,8 @@ code paths and documents it covers, the commit SHA, the protected-file list, the
 paths of the templates and of `wiki-format.md`, `writing-standard.md` and
 `diagrams-and-wireframes.md`, and the committed-version rule from step 1.
 Each subagent **writes its own pages and wireframe SVGs into the wiki folder**
-and returns only: its section list for `wiki.yaml` (IDs, headings and files),
+and returns only: its section list for `wiki.yaml` (IDs, headings and files), its
+topic's connections,
 the setting names it wrote full rows for, glossary terms, contradictions,
 unconfirmed statements, and anything it couldn't document. Only you write
 `wiki.yaml`. Don't have page text or SVGs sent back to you; on a
@@ -132,14 +138,14 @@ lost.
 
 Then, yourself:
 
-1. Check that connections agree in both directions between topics, and that each
-   setting has exactly one full row. Turn any second row into a link.
+1. Check that each connection is recorded once, on the side that relies on the other, and
+   shows on the pages `connections.md` names; and that each setting has exactly one full row. Turn any second row into a link.
 2. Write `README.md` (home) with the stamp, summary, products and feature map.
 3. Write `glossary.md` from the terms the READMEs use, and link each term to it where
    a README first uses it.
 4. Write `CHANGELOG.md` with one entry: date, short commit, "Wiki created."
-5. Finish `wiki.yaml`: full SHA, date, `wiki_dir`, `doc_sources`, every topic with
-   its code paths and section IDs, `retired_ids` (empty on a first build), `todo: []`.
+5. Finish `wiki.yaml`: full SHA, date, `wiki_dir`, `doc_sources`, `project`, `externals`, every
+   topic with its code paths, connections and section IDs, `retired_ids` (empty on a first build), `todo: []`.
 
 **Adding technical pages later** ("add developer docs", "write technical docs for
 <feature>"):
@@ -168,6 +174,7 @@ Then, yourself:
 every statement whose `*(unconfirmed)*` tag a person removed, where the feature still
 exists and its code hasn't changed. In the outline, say which other hand edits the
 rebuild would drop, and quote them in the report. Raise `written` from its old value.
+Keep `project`, `by_hand` connections and `not_connected` as they are.
 Keep existing IDs for sections that still exist, and move the IDs of sections
 that no longer exist to `retired_ids`. Leave `progress.md` alone: it
 belongs to track-progress and is not a wiki page. Everything else is
@@ -193,6 +200,8 @@ checks on technical pages apply only to those with a `.parts` section:
 - [ ] Frontend features have screens with wireframes and "Opens from".
 - [ ] Each setting has one full row in the whole wiki; each spec, plan and guide
       link has a state.
+- [ ] Every connection's target exists and shows on the topic's pages; each service's "Features
+      that rely on it" lists every feature connected to it.
 - [ ] Every H1–H3 on topic pages, and every H4 added by "elaborate", ends with its ID; IDs are
       unique and match `wiki.yaml` exactly.
 - [ ] Code appears only where extremely needed: each block ≤ ~5 lines with a

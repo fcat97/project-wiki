@@ -9,6 +9,9 @@ wiki_dir: docs/wiki
 detail: full
 doc_sources:
   - <path of each existing doc used as a source, e.g. README.md>
+project: {id: <repository name as a slug>, title: "<Project name>"}
+externals:
+  - {id: ext.<provider>, title: "<Outside system's name>"}
 # One product: no `products` list, and folders are features/<feature>.
 products:
   - {id: <product>, title: "<Product name>"}
@@ -22,6 +25,8 @@ features:
       - "<folder glob this feature covers, e.g. app/src/checkout/**>"
     services: [<svc.service ids involved; omit for single-service projects>]
     docs: [<specs, plans and guides this topic links>]
+    connections:
+      - {to: svc.<service>, how: request, why: "<what this feature uses it for>", if_down: "<what people notice>"}
     sections:
       - {id: <feature>.journey, heading: "User journey"}
       - {id: <feature>.tech, heading: "<Feature name>, for engineers", file: technical.md}
@@ -34,6 +39,8 @@ services:
     code:
       - "<services/name/**>"
     docs: [<its README or deployment guide>]
+    connections:
+      - {to: ext.<provider>, how: request, why: "<what this service uses it for>"}
     sections:
       - {id: svc.<service>.responsibility, heading: "What it is responsible for"}
 retired_ids: []

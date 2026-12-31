@@ -9,7 +9,7 @@ description: >-
   versioned to a git commit. Use when the user says "document this project as a
   wiki", "create the project wiki", "update the wiki", "update the wiki for
   <feature>", "add developer docs", "write technical docs for <feature>",
-  "continue the wiki" or "elaborate <section id>". Do not use for editing a
+  "continue the wiki", "add connections" or "elaborate <section id>". Do not use for editing a
   single README, API reference docs, code comments, or notes of a conversation
   (to track progress, plans and decisions, use track-progress).
 ---
@@ -30,6 +30,7 @@ describes, and is updated incrementally as the code changes.
   to bring it up to date, or to update one feature.
 - **Add technical pages:** the wiki has READMEs only, or a moved older wiki has
   thin technical pages.
+- **Add connections:** a wiki exists, but `wiki.yaml` doesn't say what each topic relies on.
 - **Elaborate:** the user asks to expand a section, usually by its ID
   (`checkout.saved-cards`) or by name.
 
@@ -59,6 +60,8 @@ move, correct the targets of its links to them.
      workflow, step 1.7.
    - "Add developer docs" or "write technical docs for <feature>" → build workflow,
      "Adding technical pages later".
+   - "Add connections" → [references/connections.md](references/connections.md), "Adding
+     them to an existing wiki".
    - The request names an ID or asks to expand or elaborate a section →
      [references/workflow-elaborate.md](references/workflow-elaborate.md).
    - A wiki exists → [references/workflow-update.md](references/workflow-update.md).
@@ -69,6 +72,7 @@ move, correct the targets of its links to them.
    - [references/before-writing.md](references/before-writing.md): protected files, and keeping people's edits safe. **Every run starts here**
    - [references/wiki-format.md](references/wiki-format.md): folder layout, products and common, page shapes, settings, spec states, section IDs, version stamps, certainty, code policy
    - [references/manifest.md](references/manifest.md): the `wiki.yaml` feature map
+   - [references/connections.md](references/connections.md): what relies on what, across topics and repositories
    - [references/writing-standard.md](references/writing-standard.md): how to write for newcomers
    - [references/diagrams-and-wireframes.md](references/diagrams-and-wireframes.md): Mermaid diagrams, parts and flow diagrams, service maps, wireframes
    - [references/project-kinds.md](references/project-kinds.md): how to survey each kind of project

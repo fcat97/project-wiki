@@ -136,7 +136,8 @@ section that doesn't apply rather than leaving it empty:
    ID and becomes a 2-sentence summary with a link.
 7. **Rules and edge cases**: question-shaped H3s ("What happens if the card is
    declined?").
-8. **Related**: links to other features, each with how it relates.
+8. **Related**: links to other features, each with how it relates. Include every feature
+   this one connects to (`connections.md`); it may list more.
 9. **Open questions**: what the product should do, who decides, risks to users.
 10. **Team notes** (only if people added one).
 
@@ -186,7 +187,9 @@ Sections in this order; omit what doesn't apply:
    instead of drawing it again.
 6. **What it connects to** `.connections`: a table of other services and outside
    systems: which direction, how, why, and what happens when it's down. On a feature page,
-   list each service with a link, and only what this feature uses it for.
+   list each service with a link, and only what this feature uses it for. Include
+   every service and outside system in the topic's `connections` (`connections.md`); it may
+   list more, such as incoming calls and databases.
 7. **Settings and secrets** `.settings`: see Settings below.
 8. **Run and test** `.tests`: links to the main tests, what can be faked locally,
    and the command if a doc or build file states it. Never claim a command was

@@ -52,5 +52,15 @@ expect('not on its pages', edited({'products/ordering-app/place-order/technical.
 expect('service features list', edited({'products/common/order-service/README.md': lambda t: re.sub(r'^- \[Place an order\].*\n  .*\n', '', t, flags=re.M)}), ['svc.order: features list lacks place-order'])
 expect('system overview', broken('  - id: system-overview\n', '  - id: system-overview\n    connections: []\n'), ['system-overview: must not have connections'])
 
+# --- the skill's rules ---
+R = 'skills/write-wiki/references'
+c = read(f'{R}/connections.md') if os.path.exists(f'{R}/connections.md') else ''
+check('connections.md headings', [h for h in ('Schema', 'What counts', 'Finding them', "People's corrections", 'Adding them to an existing wiki') if f'\n## {h}\n' not in c])
+check('connections.md is short', [f'{c.count(chr(10))} lines'] if c.count('\n') > 130 else [])
+check('every how word is explained', [w for w in HOW if f'`{w}`' not in c])
+check('workflows use connections.md', [f for f in ('manifest', 'before-writing', 'workflow-build', 'workflow-update', 'wiki-format') if 'connections.md' not in read(f'{R}/{f}.md')])
+check('template has the keys', [k for k in ('project:', 'externals:', 'connections:') if k not in read(f'{R}/templates/wiki.yaml')])
+check('skill knows the phrase', [] if 'add connections' in read('skills/write-wiki/SKILL.md').split('---')[1] else ['add connections'])
+
 print('# all passed' if not fails else f'# {fails} failed'); sys.exit(bool(fails))
 PY

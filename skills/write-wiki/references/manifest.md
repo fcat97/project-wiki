@@ -16,6 +16,9 @@ source:
 wiki_dir: docs/wiki            # where the wiki lives, relative to repo root
 detail: full                   # readmes-only, or partial: some technical pages missing
 doc_sources: [README.md]       # existing docs used as sources
+project: {id: shop, title: "Shop"}        # this repository on a map of several
+externals:                     # systems run by someone else
+  - {id: ext.card-provider, title: "Card provider"}
 products:                      # several products only
   - {id: ordering-app, title: "Ordering app"}
 features:                      # one entry per feature
@@ -25,7 +28,11 @@ features:                      # one entry per feature
     area: "Ordering"           # home page heading; optional
     folder: products/ordering-app/checkout    # relative to wiki_dir
     code: ["app/src/checkout/**"]             # see Code paths
-    services: [svc.order]                     # several services only
+    services: [svc.order]                     # every service involved; several services only
+    connections:                              # what it relies on; see connections.md
+      - {to: svc.order, how: request, why: "place the order", if_down: "nobody can pay"}
+    not_connected: []                         # targets a person removed; omit when empty
+    checked: <full 40-char SHA>               # single-feature updates only; see below
     docs: [docs/specs/checkout.md]            # specs, plans, guides it links
     sections:                                 # see Section entries
       - {id: checkout.journey, heading: "User journey"}
@@ -42,6 +49,14 @@ retired_ids: []                # see Retired IDs
 by_hand_pages: []              # home, glossary or changelog edited by a person
 todo: []                       # approved topics not written yet; see below
 ```
+
+**Connections** (`project`, `externals`, `connections`, `not_connected`) have their own rules in
+`connections.md`. All of them are optional: an older wiki without them is still valid.
+`services` lists the services *involved*, even indirectly, and must include every service in
+`connections`.
+
+`checked` says which commit one topic's pages and connections describe when a single-feature
+update moved them past `source.commit`. A full update removes it everywhere.
 
 The system overview is an entry under `features` with the ID
 `system-overview`. Its `code` lists the files that define the modules and how
