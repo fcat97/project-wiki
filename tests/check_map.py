@@ -7,6 +7,7 @@ import re
 import sys
 
 HOW = ('request', 'event', 'data', 'library', 'file', 'opens', 'runs-in')
+DEPLOYMENT_KEYS = ('unit', 'title', 'covers', 'environment', 'version', 'commit', 'date')
 SLUG = r'[a-z0-9.-]+'
 ELSEWHERE = re.compile(rf'project:{SLUG}|{SLUG}/{SLUG}')
 PAIR = re.compile(r'(\w+): *("(?:[^"\\]|\\.)*"|[^,}]+)')
@@ -124,8 +125,33 @@ def check_topic(wiki_dir, wiki, topic):
     return problems
 
 
+def check_deployments(wiki, path):
+    known = {'project'} | {t['id'] for t in wiki['topics']} | {f'product:{p}' for p in wiki['products']}
+    if wiki['products']:
+        known.add('product:common')
+    problems, seen = [], set()
+    for block in re.findall(r'^  - (unit: .*\n(?:    .*\n?)*)', read(path), re.M):
+        entry = dict(re.findall(r'^ *(\w+): *(.*?) *$', block, re.M))
+        unit = entry['unit']
+        problems += [f'deployments: {unit}: no {k}' for k in DEPLOYMENT_KEYS if not entry.get(k)]
+        if entry.get('commit') and not re.fullmatch(r'[0-9a-f]{40}', entry['commit']):
+            problems.append(f'deployments: {unit}: commit is not a full SHA')
+        problems += [f'deployments: {unit}: covers unknown: {c}'
+                     for c in names(entry.get('covers', '')) if c not in known]
+        place = (unit, entry.get('environment'))
+        if place in seen:
+            problems.append(f'deployments: duplicate: {unit} in {place[1]}')
+        seen.add(place)
+    return problems
+
+
 def check_map(wiki_dir, deployments=None):
     wiki = load(wiki_dir)
+    released = check_deployments(wiki, deployments) if deployments else []
+    return check_connections(wiki_dir, wiki) + released
+
+
+def check_connections(wiki_dir, wiki):
     if all(t['connections'] is None for t in wiki['topics']):
         return []
     problems = [] if wiki['project'] else ['no project id']

@@ -2,7 +2,7 @@
 # Checks for the map keys: connections and deployments. Run: sh tests/map.test.sh
 cd "$(dirname "$0")/.." || exit 1
 exec python3 -I -B - <<'PY'
-import importlib.util, os, re, shutil, sys, tempfile
+import importlib.util, os, re, shutil, subprocess, sys, tempfile
 E = 'examples/tiffin-wiki'; fails = 0
 def check(name, problems):
     global fails
@@ -61,6 +61,53 @@ check('every how word is explained', [w for w in HOW if f'`{w}`' not in c])
 check('workflows use connections.md', [f for f in ('manifest', 'before-writing', 'workflow-build', 'workflow-update', 'wiki-format') if 'connections.md' not in read(f'{R}/{f}.md')])
 check('template has the keys', [k for k in ('project:', 'externals:', 'connections:') if k not in read(f'{R}/templates/wiki.yaml')])
 check('skill knows the phrase', [] if 'add connections' in read('skills/write-wiki/SKILL.md').split('---')[1] else ['add connections'])
+
+# --- deployments ---
+D = 'examples/tiffin-deployments.yaml'
+if not (os.path.exists(D) and os.path.exists(f'{R}/deployments.md')): sys.exit('not ok - the deployments example or reference is missing')
+def deployed(change, wiki_edits=None):
+    """Problems after changing a copy of the example's deployments file."""
+    with tempfile.TemporaryDirectory() as d:
+        old = read(D); new = change(old)
+        assert new != old, 'the edit changed nothing'
+        write(f'{d}/deployments.yaml', new)
+        return edited(wiki_edits, f'{d}/deployments.yaml') if wiki_edits else check_map(E, f'{d}/deployments.yaml')
+def covers(value, wiki_edits=None): return deployed(lambda t: t.replace('covers: [svc.order]', f'covers: [{value}]'), wiki_edits)
+ENTRY = re.search(r'  - unit: order-service\n(?:    .*\n)+', read(D))[0]
+expect('deployments example is clean', check_map(E, D), [])
+expect('deployment without a version', deployed(lambda t: re.sub(r'    version: .*\n', '', t, count=1)), ['deployments: order-service: no version'])
+expect('deployment with a short commit', deployed(lambda t: re.sub(r'(commit: [0-9a-f]{7})\w+', r'\1', t, count=1)), ['deployments: order-service: commit is not a full SHA'])
+expect('deployment covering nothing known', covers('svc.gone'), ['deployments: order-service: covers unknown: svc.gone'])
+expect('deployment recorded twice', deployed(lambda t: t + ENTRY), ['deployments: duplicate: order-service in production'])
+expect('deployment covering common', covers('product:common'), [])
+expect('deployment covering the project', covers('project'), [])
+single = {'wiki.yaml': lambda t: re.sub(r'^products:\n(?:  - .*\n)+|^    product: .*\n', '', t, flags=re.M)}
+only = lambda value: lambda t: re.sub(r'covers: .*', f'covers: [{value}]', t)
+expect('one product: project', deployed(only('project'), single), [])
+expect('one product: product:x', deployed(lambda t: only('project')(t).replace('covers: [project]', 'covers: [product:ordering-app]', 1), single), ['deployments: order-service: covers unknown: product:ordering-app'])
+expect('deployments are checked without connections', deployed(lambda t: t.replace('covers: [svc.order]', 'covers: [svc.gone]'), {'wiki.yaml': older}), ['deployments: order-service: covers unknown: svc.gone'])
+
+shell = re.findall(r'^```sh\n(.*?)^```$', read(f'{R}/deployments.md'), re.S | re.M)
+check('deployments.md has one shell example', [] if len(shell) == 1 else [f'{len(shell)} found'])
+with tempfile.TemporaryDirectory() as d:
+    def run(script): return subprocess.run([shutil.which('dash') or 'sh', '-c', script], cwd=d, capture_output=True, text=True)
+    run('git init -q && git -c user.name=t -c user.email=t@example.invalid commit -q --allow-empty -m x')
+    head = run('git rev-parse HEAD').stdout.strip()
+    r = run(shell[0] + '''
+record_deployment order "Order: service, v2" "svc.order" production 1.0 https://example.com
+record_deployment order "Order service" "svc.order" staging 1.1
+record_deployment app "App" "product:ordering-app" production 3
+record_deployment order "Order service" "svc.order" production 1.2
+''')
+    out = read(f'{d}/docs/deployments.yaml')
+    expect('shell example runs quietly', (r.returncode, r.stderr), (0, ''))
+    expect('shell example replaces only its own entry', re.findall(r'- unit: (\S+)\n.*\n.*\n    environment: (\S+)\n    version: "(.*)"\n    commit: (\S+)', out),
+           [('order', 'staging', '1.1', head), ('app', 'production', '3', head), ('order', 'production', '1.2', head)])
+    r = run(shell[0] + """record_deployment order 'a "quoted" title' svc.order production 9""")
+    expect('shell example refuses quotes', (r.returncode != 0, read(f'{d}/docs/deployments.yaml') == out), (True, True))
+check('skill knows the deployment phrase', [] if 'record the deployment' in read('skills/write-wiki/SKILL.md').split('---')[1] else ['record the deployment'])
+check('deployments file never makes a wiki stale', [f for f, n in ((f'{R}/workflow-update.md', 2), (f'{R}/templates/home.md', 1), (f'{R}/wiki-format.md', 1), (f'{E}/README.md', 1))
+      if read(f).count("':(exclude)docs/deployments.yaml'") < n])
 
 print('# all passed' if not fails else f'# {fails} failed'); sys.exit(bool(fails))
 PY

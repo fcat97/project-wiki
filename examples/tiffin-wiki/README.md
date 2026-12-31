@@ -1,7 +1,7 @@
 # Tiffin wiki
 
 > **Describes commit `3f9c2d1` (2026-12-10).** To see how many code commits
-> have landed since, run `git rev-list --count 3f9c2d1..HEAD -- . ':(exclude)docs/wiki'`
+> have landed since, run `git rev-list --count 3f9c2d1..HEAD -- . ':(exclude)docs/wiki' ':(exclude)docs/deployments.yaml'`
 > in the repository. `0` means the wiki is up to date. Pages show the commit at which
 > their content last changed, which may be older.
 

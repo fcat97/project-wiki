@@ -305,7 +305,7 @@ assistant, at an exact section.
   commit's date.
 - The home page shows it in the stamp block, with the short SHA (7
   characters), and the hint
-  `git rev-list --count <short sha>..HEAD -- . ':(exclude)<wiki folder>'`, because
+  `git rev-list --count <short sha>..HEAD -- . ':(exclude)<wiki folder>' ':(exclude)docs/deployments.yaml'`, because
   a static page can't compute how far behind it is. The wiki folder is
   excluded because the commit that saves the wiki always comes after the
   commit it describes; without the exclusion the count is never 0.

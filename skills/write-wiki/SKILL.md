@@ -9,9 +9,10 @@ description: >-
   versioned to a git commit. Use when the user says "document this project as a
   wiki", "create the project wiki", "update the wiki", "update the wiki for
   <feature>", "add developer docs", "write technical docs for <feature>",
-  "continue the wiki", "add connections" or "elaborate <section id>". Do not use for editing a
-  single README, API reference docs, code comments, or notes of a conversation
-  (to track progress, plans and decisions, use track-progress).
+  "continue the wiki", "add connections", "elaborate <section id>" or
+  "record the deployment". Do not use for editing a single README, API
+  reference docs, code comments, or notes of a conversation (to track
+  progress, plans and decisions, use track-progress).
 ---
 
 # Write wiki
@@ -33,6 +34,7 @@ describes, and is updated incrementally as the code changes.
 - **Add connections:** a wiki exists, but `wiki.yaml` doesn't say what each topic relies on.
 - **Elaborate:** the user asks to expand a section, usually by its ID
   (`checkout.saved-cards`) or by name.
+- **Record the deployment:** the user released something by hand and wants it noted.
 
 Not for: READMEs, API reference docs, code comments, conversation notes.
 To track progress, plans and decisions, use the track-progress skill.
@@ -48,6 +50,8 @@ move, correct the targets of its links to them.
    for a `wiki.yaml` whose first lines contain `format:` and `source:`; its
    folder is the wiki folder.
 2. Choose, taking the first that fits:
+   - "Record the deployment" → [references/deployments.md](references/deployments.md),
+     "Record the deployment". It needs no wiki; skip step 3.
    - No wiki exists, whatever the request →
      [references/workflow-build.md](references/workflow-build.md), from step 1.
    - The user explicitly asks to rebuild from scratch → build workflow, "Rebuild over
@@ -120,7 +124,8 @@ references were unavailable.
 
 ## Never
 
-- Write anything outside the wiki folder.
+- Write anything outside the wiki folder. The one exception is `docs/deployments.yaml`, and
+  only for "record the deployment".
 - Write to `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` or any other file agents
   load automatically.
 - Commit, push, or publish. Suggest a commit message instead.

@@ -2,7 +2,7 @@
 <!-- One product: links are features/<feature>/README.md instead of products/… -->
 
 > **Describes commit `<short sha>` (<YYYY-MM-DD>).** To see how many code commits
-> have landed since, run `git rev-list --count <short sha>..HEAD -- . ':(exclude)<wiki folder>'`
+> have landed since, run `git rev-list --count <short sha>..HEAD -- . ':(exclude)<wiki folder>' ':(exclude)docs/deployments.yaml'`
 > in the repository. `0` means the wiki is up to date. Pages show the commit at which
 > their content last changed, which may be older.
 

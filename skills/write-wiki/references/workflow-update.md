@@ -32,7 +32,7 @@ Below, `WIKI` is the wiki folder (`wiki_dir` in `wiki.yaml`) and `C` is
    rebuild (the build workflow, carrying over Team notes and confirmed
    statements), and write nothing unless they accept. For a shallow clone,
    also suggest `git fetch --unshallow`.
-5. If `git diff --name-only C..HEAD -- . ':(exclude)WIKI'` lists nothing, no
+5. If `git diff --name-only C..HEAD -- . ':(exclude)WIKI' ':(exclude)docs/deployments.yaml'` lists nothing, no
    code has changed since the wiki was written: it is up to date. Say so and
    stop (unless the user asked to update a named feature; then continue with
    that feature only). Don't offer to bump the stamps: the wiki is current. If some topics
@@ -40,7 +40,8 @@ Below, `WIKI` is the wiki folder (`wiki_dir` in `wiki.yaml`) and `C` is
 
 ## 2. Find what changed
 
-1. Run `git diff -M --name-status C..HEAD -- . ':(exclude)WIKI'`. If git warns
+1. Run `git diff -M --name-status C..HEAD -- . ':(exclude)WIKI' ':(exclude)docs/deployments.yaml'`
+   (that file records releases, not code). If git warns
    that "inexact rename detection was skipped" (many files changed), run it
    again with `git -c diff.renameLimit=0 diff …`, so moved files show up as
    renames instead of deletions plus new files.

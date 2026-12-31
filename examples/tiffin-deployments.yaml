@@ -1,0 +1,25 @@
+# What was last released, for the fictional Tiffin project.
+# In a real repository this file is docs/deployments.yaml.
+format: 1
+deployments:
+  - unit: order-service
+    title: "Order service"
+    covers: [svc.order]
+    environment: production
+    version: "2.4.1"
+    commit: 3f9c2d17b8e4a6051c2e9f7d0a8b6c4e2f1d3a5b
+    date: 2026-12-10
+  - unit: kitchen-service
+    title: "Kitchen service"
+    covers: [svc.kitchen]
+    environment: production
+    version: "1.9.0"
+    commit: 3f9c2d17b8e4a6051c2e9f7d0a8b6c4e2f1d3a5b
+    date: 2026-12-10
+  - unit: android-app
+    title: "Android app"
+    covers: [product:ordering-app]
+    environment: production
+    version: "3.2.0"
+    commit: 3f9c2d17b8e4a6051c2e9f7d0a8b6c4e2f1d3a5b
+    date: 2026-12-10
