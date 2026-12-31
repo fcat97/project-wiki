@@ -104,6 +104,8 @@ For "add connections":
    must describe the same commit.
 3. Work out the connections of every topic without a `connections` key, plus `project` and
    `externals`. The project ID defaults to the repository folder's name as a slug.
+   The pages are only a lead. **Check every one in the code before you show the list**, and mark
+   what you can't confirm as a guess.
 4. Show the list in the form above, with the project ID, and **wait for approval**.
 5. Write `wiki.yaml`, and add any row or link the pages lack. Raise `written` by 1. Add no
    changelog entry: the product didn't change.
