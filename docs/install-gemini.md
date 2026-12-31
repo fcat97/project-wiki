@@ -3,7 +3,7 @@
 > [!NOTE]
 > project-wiki has not been tested in Gemini CLI or its successor,
 > Antigravity CLI. If your CLI can't install this repository as an extension,
-> copy `skills/write-wiki` and `skills/track-progress` into its skills directory instead.
+> copy `skills/write-wiki`, `skills/track-progress` and `skills/overlook` into its skills directory instead.
 > Reports of what works are welcome as issues.
 
 ## Install
@@ -13,7 +13,7 @@ gemini extensions install https://github.com/fcat97/project-wiki
 ```
 
 Gemini CLI needs `git` for this. On first use it asks for your consent to
-activate each skill (`write-wiki`, `track-progress`); approve it.
+activate each skill (`write-wiki`, `track-progress`, `overlook`); approve it.
 
 ## First run
 

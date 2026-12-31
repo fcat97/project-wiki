@@ -52,6 +52,17 @@ and two services (6 topics). M2 and M5 used that wiki with its map keys removed;
 see the earlier keys in git history, so a wiki that never had them is still to be tried. No
 connection to another repository was tried.
 
+## Overlook scenarios (0.5.0)
+
+| # | Scenario | Result |
+|---|---|---|
+| O1 | In Chromium and Firefox, from a file: hover, select, follow a connection, back, reload, focus, read a page and its diagrams, find, drag, zoom, themes, Escape | ☑ |
+| O2 | Two real wikis (20 and 32 topics): every page renders, every diagram draws, no network requests | ☑ |
+| O3 | Claude Code, `/project-wiki:overlook`: opens the page and says only "Opened."; asks first when the wiki is behind | ☑ (Sonnet, stand-in browser) |
+| O4 | macOS and Windows (Git Bash), and Safari | – |
+
+Tested 2027-01-01 on Linux.
+
 ## track-progress scenarios (0.2.0)
 
 | # | Scenario | Claude Code | Codex | Gemini |
@@ -77,7 +88,7 @@ Tested 2026-12-21 with Claude Code 2.1.353 (Sonnet for P1–P5 and P7, Haiku for
 - ☐ Version bumped in `.claude-plugin/plugin.json` and `gemini-extension.json`.
 - ☐ `CHANGELOG.md` has the release section with tested versions.
 - ☐ `claude plugin validate .` passes.
-- ☐ `sh tests/remind.test.sh`, `sh tests/skill.test.sh`, `sh tests/wiki.test.sh` and
-  `sh tests/map.test.sh`
+- ☐ `sh tests/remind.test.sh`, `sh tests/skill.test.sh`, `sh tests/wiki.test.sh`,
+  `sh tests/map.test.sh` and `sh tests/overlook.test.sh`
   pass (also under `dash`).
 - ☐ [docs/hook-facts.md](hook-facts.md) re-checked if Claude Code changed hook behaviour.

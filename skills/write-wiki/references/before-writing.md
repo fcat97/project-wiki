@@ -27,7 +27,7 @@ access to it.
 
 ## 2. The wiki must be committed
 
-Run `git status --porcelain -- WIKI ':(exclude)WIKI/progress.md'`. If anything is
+Run `git status --porcelain -- WIKI ':(exclude)WIKI/progress.md' ':(exclude)WIKI/overlook.html'`. If anything is
 listed, stop and ask the user to commit it (or discard it, if they don't want
 it). Git history is how people's edits are told apart from the skill's own text.
 The one exception is an unfinished build that was never committed: ask whether they
@@ -37,7 +37,7 @@ edited any of it by hand, then continue.
 
 1. `W = git log -1 --format=%H -G'^written:' -- WIKI/wiki.yaml` is the last commit
    written by this skill. (For `format: 1`, see `workflow-migrate.md`.)
-2. `git diff W..HEAD -- WIKI ':(exclude)WIKI/wiki.yaml' ':(exclude)WIKI/progress.md'`
+2. `git diff W..HEAD -- WIKI ':(exclude)WIKI/wiki.yaml' ':(exclude)WIKI/progress.md' ':(exclude)WIKI/overlook.html'`
    shows what people changed since.
 3. Note every edited section. **When you write**, in this same run, set
    `by_hand: true` on each one in `wiki.yaml`, whether or not you touch its page. An

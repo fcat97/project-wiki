@@ -44,6 +44,10 @@ It is not a wiki page: link to it, but never edit, delete or list it in
 `wiki.yaml`, and never treat its changes as hand edits. One exception: when pages
 move, correct the targets of its links to them.
 
+`overlook.html` there is the map, built from the wiki by the overlook skill. Never read, edit or
+list it. After any run that wrote to the wiki, rebuild it with that skill's `build.sh` (without
+`--open`) if the file exists. If it doesn't, end the report with: say "show the overlook" to see the map.
+
 ## Pick the workflow
 
 1. Look for `docs/wiki/wiki.yaml`. If it's not there, search the repository

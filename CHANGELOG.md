@@ -3,9 +3,17 @@
 All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## Unreleased
+## 0.5.0 · 2027-01-01
 
-Version 0.4.0.
+- **See the wiki as a map.** Say **"show the overlook"** and your browser opens a map of every
+  feature, service, outside system and other project, with what relies on what. Click a card for
+  its docs, open work, releases and source folders, or focus on one to see only its neighbours.
+- `/project-wiki:overlook` does the same. If the wiki or `progress.md` is behind the code, it asks
+  whether to update first.
+- **Nothing to install.** The map is one file, `overlook.html`, in your wiki folder. It works
+  offline, makes no network requests, and can be committed or sent to a teammate.
+
+## 0.4.0 · 2026-12-31
 
 - **The wiki records what relies on what.** Each feature and service lists its connections to
   other features, services, outside systems and your other repositories, in a fixed form that a

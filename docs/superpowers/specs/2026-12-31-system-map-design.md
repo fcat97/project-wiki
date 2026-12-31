@@ -195,6 +195,17 @@ deployments:                      # one entry per unit and environment; replaced
 
 # Part 2: Overlook
 
+> **Changed by the owner, 2027-01-01.** No separate app. The overlook is part of the wiki: the plugin
+> carries the page, and `skills/overlook/build.sh` writes one self-contained `overlook.html` into the
+> wiki folder. Nothing to install, no server. **One project per page:** another project appears as a
+> card with what this wiki says about it; its wiki is never opened or linked.
+>
+> Still as designed: Map, Focus, Details panel, find, keyboard use, themes, the approved look, and
+> honesty about what isn't recorded. **No longer applies:** `overlook.yaml`, several systems on one
+> map, the server and its safety rules, file watching, "open in editor", commits per topic, "commits not
+> deployed", and "How it's built". Two differences: all connections show as faint lines at rest, and
+> cards are placed by what relies on what (top to bottom), the same way every time.
+
 ## Using it
 
 `overlook` starts a server on this computer and opens the browser. It reads `overlook.yaml` from the

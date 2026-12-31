@@ -1,0 +1,20 @@
+</head>
+<body>
+<header>
+  <nav id="trail" aria-label="Where you are"></nav>
+  <button id="warn" hidden></button>
+  <div class="seg" role="group" aria-label="View"><button data-view="map">Map</button><button data-view="focus">Focus</button></div>
+  <button id="find"><span>Find anything</span><kbd>/</kbd></button>
+  <button id="theme" class="box-button"></button>
+</header>
+<main>
+  <section class="view" id="map" aria-label="Map">
+    <div id="world"></div>
+    <div class="tools"><div class="zoom"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-fit">Fit all</button><button id="zoom-in" aria-label="Zoom in">+</button></div>
+    <div class="key" aria-hidden="true"><span class="k-out"><i></i>it relies on</span><span class="k-in"><i></i>relies on it</span><span class="k-guess"><i></i>unconfirmed</span></div></div>
+  </section>
+  <section class="view" id="focus" aria-label="Focus"></section>
+  <aside id="panel" aria-label="Details"></aside>
+  <div id="finder"><div class="finder-box" role="dialog" aria-label="Find"><input placeholder="Feature, service or system" aria-label="Find" autocomplete="off" spellcheck="false"><div id="hits"></div></div></div>
+</main>
+<noscript><p style="padding:24px">This page needs JavaScript to draw the map. The wiki itself starts at <a href="README.md">README.md</a>.</p></noscript>

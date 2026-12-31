@@ -30,6 +30,7 @@ docs/wiki/
   glossary.md
   CHANGELOG.md
   progress.md                      kept by track-progress, not a wiki page (optional)
+  overlook.html                    the map, built by the overlook skill, not a wiki page (optional)
   assets/wireframes/<screen-slug>.svg
   wiki.yaml                        the feature map (see manifest.md)
 ```

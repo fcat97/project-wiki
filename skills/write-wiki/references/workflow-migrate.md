@@ -15,7 +15,7 @@ Read first: `wiki-format.md`, `manifest.md` and the templates.
 1. Do checks 1 and 2 of `before-writing.md`.
 2. Find hand edits with the **old** baseline:
    `W = git log -1 --format=%H -G'^[[:space:]]+commit:' -- WIKI/wiki.yaml`, then
-   `git diff W..HEAD -- WIKI ':(exclude)WIKI/wiki.yaml' ':(exclude)WIKI/progress.md'`.
+   `git diff W..HEAD -- WIKI ':(exclude)WIKI/wiki.yaml' ':(exclude)WIKI/progress.md' ':(exclude)WIKI/overlook.html'`.
    Each edited section gets `by_hand: true` (see `before-writing.md`, check 3). An
    older wiki can't tell a person's edit from text written by "elaborate" or a
    single-feature update, so treat all of them as by hand, and say so in the

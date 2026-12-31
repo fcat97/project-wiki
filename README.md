@@ -81,13 +81,14 @@ a wiki for a made-up office lunch-ordering app.
 | **continue the wiki** | Picks up a build that was interrupted. |
 | **elaborate `checkout.saved-cards`** | Writes a deeper version of that one section, after showing you a preview. |
 | **add connections** | Records what each feature and service relies on, after showing you the list. |
+| **show the overlook** | Opens the map of your wiki in the browser. If the wiki or progress is behind the code, it asks whether to update first. |
 | **record the deployment** | Notes which version you released, and where, in `docs/deployments.yaml`. |
 | **update progress** | Updates `progress.md`: what's done, in flight, waiting on you and next, plus decisions from this conversation. |
 | **what's next** | Answers from `progress.md` without changing anything. |
 
-You can also call the skills by name: `/project-wiki:write-wiki` and
-`/project-wiki:track-progress` in Claude Code, or `$write-wiki` and
-`$track-progress` in Codex.
+You can also call the skills by name: `/project-wiki:write-wiki`,
+`/project-wiki:track-progress` and `/project-wiki:overlook` in Claude Code, or `$write-wiki`,
+`$track-progress` and `$overlook` in Codex.
 
 **Section IDs.** Every heading ends with a short ID, such as
 `place-order.rules.cancellation`. IDs never change, so you can copy one from
@@ -135,8 +136,22 @@ runs the update itself. Set `PROJECT_WIKI_REMINDERS=off` to turn it off; see
 ## See how things connect
 
 The wiki also records what each feature relies on: other features, services, outside systems
-and your other repositories. It's kept in `wiki.yaml` in a fixed form, so a tool can draw a
-map from it:
+and your other repositories. Say **show the overlook** to see it as a map in your browser:
+
+- **Map** shows everything at once. Hover over a card to preview its connections; click it for its
+  docs, open work, releases and source folders.
+- **Focus** (or double-click) shows one feature in the middle: what relies on it, and what it
+  relies on, each with the reason.
+- Press `/` to find anything. Escape steps back.
+
+The map is one file, `overlook.html`, in your wiki folder. There's nothing to install and it works
+offline: open it by double-clicking, commit it, or send it to a teammate (a sent copy has the pages
+and diagrams, but not the wireframe images). It shows the wiki as it was when it was built;
+**show the overlook**, or `/project-wiki:overlook`, refreshes and opens it. If the wiki or progress is
+behind the code, it asks whether to update first. Other projects appear by name, with only what this
+wiki says about them.
+
+The connections behind it are kept in `wiki.yaml` in a fixed form:
 
 ```yaml
 connections:
@@ -152,7 +167,7 @@ record which version is deployed, copy a small function into your release script
 | Assistant | How |
 |---|---|
 | **Claude Code** | `/plugin marketplace add fcat97/project-wiki`, then `/plugin install project-wiki@project-wiki`. See [docs/install-claude.md](docs/install-claude.md). |
-| **Codex CLI** | Clone this repo and link `skills/write-wiki` and `skills/track-progress` into `~/.agents/skills/`. See [docs/install-codex.md](docs/install-codex.md). |
+| **Codex CLI** | Clone this repo and link `skills/write-wiki`, `skills/track-progress` and `skills/overlook` into `~/.agents/skills/`. See [docs/install-codex.md](docs/install-codex.md). |
 | **Gemini CLI** | `gemini extensions install https://github.com/fcat97/project-wiki`. This hasn't been tested yet; see [docs/install-gemini.md](docs/install-gemini.md). |
 
 **Trying a local copy in Claude Code** (for example, while editing the skill):
