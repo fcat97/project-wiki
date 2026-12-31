@@ -68,6 +68,7 @@ check('an interrupted build keeps what was approved', lacks(build, 'its `todo` e
 check('a single-feature update adds connections for that feature only', lacks(update, 'In a single-feature update, offer this for that feature only'))
 check('a recorded release is not a code change', lacks(c, 'other than `docs/deployments.yaml`') + (['workflow-build.md, twice'] if build.count('`docs/deployments.yaml`') < 2 else []))
 check('connections are checked in the code before the user sees them', lacks(c, 'Check every one in the code before you show the list'))
+check('startup wiring is not a connection', lacks(c, '**Startup wiring isn\'t a connection**'))
 check('skill knows the phrase', [] if 'add connections' in read('skills/write-wiki/SKILL.md').split('---')[1] else ['add connections'])
 
 # --- deployments ---

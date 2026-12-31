@@ -51,6 +51,9 @@ features:
 - **For an event, the receiver relies on the sender.** If each reacts to the other's events,
   each records its own connection.
 - **Direct only.** If A reaches C through B, A records B, and B records C.
+- **Startup wiring isn't a connection** when the topic already relies on the one that does the
+  setup. An app that only hands a model list to the embedded engine at startup records the
+  embedding, not the model library.
 - **A mention isn't a connection.** Two pages that link to each other prove nothing: there
   must be something in the code from the table above.
 - **Not connections:** a topic's own database and storage, third-party code libraries, and
