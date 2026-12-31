@@ -109,5 +109,11 @@ check('skill knows the deployment phrase', [] if 'record the deployment' in read
 check('deployments file never makes a wiki stale', [f for f, n in ((f'{R}/workflow-update.md', 2), (f'{R}/templates/home.md', 1), (f'{R}/wiki-format.md', 1), (f'{E}/README.md', 1))
       if read(f).count("':(exclude)docs/deployments.yaml'") < n])
 
+# --- user docs ---
+m = read('docs/map-format.md') if os.path.exists('docs/map-format.md') else ''
+check('map-format covers every key', [k for k in ('project', 'externals', 'connections', 'not_connected', 'checked', 'unconfirmed', 'by_hand', 'if_down', 'covers') if f'`{k}`' not in m])
+check('map-format covers every how word', [w for w in HOW if f'`{w}`' not in m])
+check('versions agree', [p for p in ('.claude-plugin/plugin.json', 'gemini-extension.json') if '"version": "0.4.0"' not in read(p)])
+
 print('# all passed' if not fails else f'# {fails} failed'); sys.exit(bool(fails))
 PY

@@ -92,9 +92,14 @@ from its own.
   change. If it does change, the code wins: the section is rewritten to match,
   and the update report quotes your old text so you can carry anything over.
 
+- **Connections** are in `wiki.yaml`, and you can correct them there. Reword one, and it stays.
+  Delete one, and it isn't proposed again. Delete `unconfirmed: true` to confirm a guess. As
+  with pages, if the code behind a connection changes, the code wins and the report quotes
+  your version.
+
 ## The changelog and `wiki.yaml`
 
 `CHANGELOG.md` lists what changed in the product at each update, in plain
 words. `wiki.yaml` is the feature map the skill uses: which code each feature
-covers, which sections people edited, every section ID, and the commit the wiki describes. You don't need
+covers, what each feature relies on (see [the map format](map-format.md)), which sections people edited, every section ID, and the commit the wiki describes. You don't need
 to edit it, but it's readable if you're curious.

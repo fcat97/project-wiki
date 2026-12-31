@@ -37,6 +37,16 @@ T2 ran on a clone of a 32-page wiki, T3 and T4 on a small app. The last edge-cas
 fixes came after these runs. T1 (several products from scratch) and T5's "continue the
 wiki" have not been run.
 
+## Map scenarios (0.4.0)
+
+| # | Scenario | Claude Code | Codex | Gemini |
+|---|---|---|---|---|
+| M1 | First build: connections shown in the outline, then recorded | – | – | – |
+| M2 | "Add connections" on an existing wiki: list first, then written | – | – | – |
+| M3 | A deleted connection isn't proposed again; a reworded one is kept | – | – | – |
+| M4 | "Record the deployment" without a wiki writes only that file | – | – | – |
+| M5 | Updating an older wiki offers to add connections | – | – | – |
+
 ## track-progress scenarios (0.2.0)
 
 | # | Scenario | Claude Code | Codex | Gemini |
@@ -62,6 +72,7 @@ Tested 2026-12-21 with Claude Code 2.1.353 (Sonnet for P1–P5 and P7, Haiku for
 - ☐ Version bumped in `.claude-plugin/plugin.json` and `gemini-extension.json`.
 - ☐ `CHANGELOG.md` has the release section with tested versions.
 - ☐ `claude plugin validate .` passes.
-- ☐ `sh tests/remind.test.sh`, `sh tests/skill.test.sh` and `sh tests/wiki.test.sh`
+- ☐ `sh tests/remind.test.sh`, `sh tests/skill.test.sh`, `sh tests/wiki.test.sh` and
+  `sh tests/map.test.sh`
   pass (also under `dash`).
 - ☐ [docs/hook-facts.md](hook-facts.md) re-checked if Claude Code changed hook behaviour.

@@ -80,6 +80,8 @@ a wiki for a made-up office lunch-ordering app.
 | **add developer docs** | Writes the technical pages that are missing, for one feature or all. |
 | **continue the wiki** | Picks up a build that was interrupted. |
 | **elaborate `checkout.saved-cards`** | Writes a deeper version of that one section, after showing you a preview. |
+| **add connections** | Records what each feature and service relies on, after showing you the list. |
+| **record the deployment** | Notes which version you released, and where, in `docs/deployments.yaml`. |
 | **update progress** | Updates `progress.md`: what's done, in flight, waiting on you and next, plus decisions from this conversation. |
 | **what's next** | Answers from `progress.md` without changing anything. |
 
@@ -129,6 +131,21 @@ See the full example: [examples/tiffin-wiki/progress.md](examples/tiffin-wiki/pr
 In Claude Code, a small hook shows one line when the file looks out of date. It never
 runs the update itself. Set `PROJECT_WIKI_REMINDERS=off` to turn it off; see
 [docs/reminders.md](docs/reminders.md).
+
+## See how things connect
+
+The wiki also records what each feature relies on: other features, services, outside systems
+and your other repositories. It's kept in `wiki.yaml` in a fixed form, so a tool can draw a
+map from it:
+
+```yaml
+connections:
+  - {to: svc.order, how: request, why: "place and cancel orders", if_down: "nobody can order"}
+```
+
+New wikis get this from the start. For a wiki you already have, say **add connections**. To
+record which version is deployed, copy a small function into your release script, or say
+**record the deployment**. Both formats are described in [docs/map-format.md](docs/map-format.md).
 
 ## Install
 
@@ -201,7 +218,8 @@ More on page layout, IDs and updates: [docs/wiki-format.md](docs/wiki-format.md)
   never written to the wiki.
 - **Pass off a guess as fact.** Guesses are tagged *(unconfirmed)*. When a
   document and the code disagree, both are shown and the mismatch is flagged.
-- **Write outside the wiki folder.** It never touches `CLAUDE.md`, `AGENTS.md`
+- **Write outside the wiki folder.** The one exception is `docs/deployments.yaml`, when you
+  ask it to record a deployment. It never touches `CLAUDE.md`, `AGENTS.md`
   or `GEMINI.md`.
 - **Commit, push or publish.** It suggests a commit message, and you decide.
 
@@ -224,7 +242,8 @@ Issues and pull requests are welcome. The skills are
 [skills/track-progress/SKILL.md](skills/track-progress/SKILL.md), plus their
 references. The reminder hook is [hooks/remind.sh](hooks/remind.sh); its tests
 run with `sh tests/remind.test.sh` and `sh tests/skill.test.sh`, and
-`sh tests/wiki.test.sh` checks the wiki skill and its example. The hook
+`sh tests/wiki.test.sh` checks the wiki skill and its example, `sh tests/map.test.sh` the
+connections and deployments. The hook
 behaviour they rely on is recorded in [docs/hook-facts.md](docs/hook-facts.md). The design behind it is in
 [docs/superpowers/specs](docs/superpowers/specs/).
 Before a release, follow [docs/release-checklist.md](docs/release-checklist.md).

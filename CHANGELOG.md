@@ -5,6 +5,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+Version 0.4.0.
+
+- **The wiki records what relies on what.** Each feature and service lists its connections to
+  other features, services, outside systems and your other repositories, in a fixed form that a
+  tool can draw as a map. See [docs/map-format.md](docs/map-format.md).
+- **New phrase: "add connections"** fills them in for a wiki you already have, after showing you
+  the list. Your corrections are kept, and a connection you delete isn't proposed again.
+- **Deployed versions** go in `docs/deployments.yaml`, written by your release script or when you
+  say **"record the deployment"**. It is the one file the skill may write outside the wiki folder.
+- Older wikis stay valid without any of this.
+
 ## 0.3.0 · 2026-12-23
 
 - **One folder per feature.** `README.md` explains it to the business team, and
